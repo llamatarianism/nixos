@@ -25,5 +25,6 @@
      
     alias ll="ls -la"
     alias search="nix-search"
+    alias cal="khal calendar"
   '';
 }
