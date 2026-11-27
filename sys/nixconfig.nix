@@ -12,10 +12,10 @@
     extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
   };
 
+  documentation.nixos.enable = false;
 
   nixpkgs.config.allowUnfree = true;
 
   # remember: do not touch
   system.stateVersion = "26.05";
-
 }

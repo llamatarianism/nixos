@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
   programs.nvf = {
     enable = true;
@@ -24,12 +24,27 @@
 
         opts = {
           termguicolors = true;
-          tabstop = 2;
-          softtabstop = 2;
-          shiftwidth = 2;
+          tabstop = 4;
+          softtabstop = 4;
+          shiftwidth = 4;
           expandtab = true;
           clipboard = "unnamedplus";
         };
+
+        autocmds = [
+          {
+            event = [ "FileType" ];
+            pattern = [ "nix" ];
+            callback = lib.generators.mkLuaInline ''
+              function()
+                vim.opt_local.tabstop = 2
+                vim.opt_local.shiftwidth = 2
+                vim.opt_local.softtabstop = 2
+                vim.opt_local.expandtab = true
+	      end
+            '';
+          }
+        ];
 
         filetree.nvimTree = {
           enable = true;
@@ -70,6 +85,12 @@
             enable = true;
             treesitter.enable = true;
           };
+          
+          clang = {
+            enable = true;
+            treesitter.enable = true;
+            lsp.enable = true;
+          }
         };
 
         lineNumberMode = "number";
