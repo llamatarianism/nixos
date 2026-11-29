@@ -4,6 +4,7 @@
     discord
     firefox
     protonmail-desktop
+    ollama
     gimp
     adw-gtk3
     gruvbox-gtk-theme

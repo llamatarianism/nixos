@@ -12,11 +12,11 @@
       modules-left = [
         "umbriel/workspaces"
         "umbriel/window"
-    ];
-    modules-center = [
+      ];
+      modules-center = [
         "mpris"
-    ];
-    modules-right = [
+      ];
+      modules-right = [
         "group/tray"
         "custom/weather"
         "custom/sep"
@@ -25,93 +25,77 @@
         "memory"
         "custom/sep"
         "clock"
-    ];
+      ];
 
-    "umbriel/workspaces" = {
+      "umbriel/workspaces" = {
         format = "{index}";
         hide-empty = true;
-    };
-    "umbriel/window" = {
-        format = "{title}";
+      };
+      "umbriel/window" = {
+        format = "{app_id} {title}";
         max-length = 70;
         rewrite = {
-            "(.*) — Mozilla Firefox" = "󰈹 $1";
-            "(.*) - Discord" = " $1";
-            "(.*) – GIMP" = " $1";
-            "Limusic" = "󰐎 Limusic";
-            "vim (.*)" = " $1";
-            "Steam" = " Steam";
-            "Steam (.*)"  = " $1";
+          "firefox (.*) — Mozilla Firefox" = "󰈹 $1";
+          "discord (.*) - Discord" = " $1";
+          "gimp (.*) – GIMP" = " $1";
+          "footclient (?!(n?vim|vi) )(.*)" = " $2";
+          "footclient (n?vim|vi) (.*)" = " $2";
+          "Steam" = " Steam";
+          "Steam (.*)"  = " $1";
         };
-    };
-    tray = {
+      };
+      tray = {
         spacing = 10;
-    };
-    clock = {
+      };
+      clock = {
         format = "{0:%H:%M %Z} ";
         format-alt = "{0:%d %b %Y} ";
         tooltip = false;
-    };
-    "clock#date" = {
+      };
+      "clock#date" = {
         format = "{0:%d %b %Y}";
-    };
-    cpu = {
-        format = "{usage}% ";
-        tooltip = false;
-    };
-    memory = {
+      };
+      memory = {
         format = " {used:0.1f}G";
-    };
-    network = {
-        format-wifi = "{icon}";
-        format-ethernet = "{cidr} 󰊗";
-        tooltip-format = "{essid}: {signalStrength}%";
-        format-disconnected = "󰤮";
-        format-icons = [ "󰤟" "󰤢" "󰤥" "󰤨" ];
-        
-    };
-    pulseaudio = {
+      };
+      pulseaudio = {
         format = "{icon} {volume}%";
         format-muted = " X%";
         tooltip-format = "Volume: {volume}%";
         format-icons = {
-           default = [ "" "" "" "" ];
+          default = [ "" "" "" "" ];
         };
         on-click = "pavucontrol";
         on-click-right = "pactl set-sink-mute 0 toggle";
         scroll-step = 2;
-    };
-    "custom/power" = {
-      "format"  = " ";
-      on-click = "$HOME/scripts/power_menu.sh";
-    };
-    "custom/weather" = {
-      format = "{text}";
-      exec = "weather";
-      interval = 120;
-    };
-    mpris = {
-      format = " {dynamic}";
-      dynamic-order = ["artist" "title"];
-      max-length = 100;
-    };
-    "custom/sep" = {
-      format = "/";
-    };
-    "custom/drawer" = {
-      format = "";
-    };
-    "group/tray" = {
-      orientation = "horizontal";
-      modules = [
-        "custom/drawer"
-        "tray"
-      ];
-      drawer = {
-        click-to-reveal = true;
-        transition-duration = 100;
+      };
+      "custom/weather" = {
+        format = "{text}";
+        exec = "weather";
+        interval = 120;
+      };
+      mpris = {
+        format = " {dynamic}";
+        dynamic-order = ["artist" "title"];
+        max-length = 100;
+      };
+      "custom/sep" = {
+        format = "/";
+      };
+      "custom/drawer" = {
+        format = "";
+      };
+      "group/tray" = {
+        orientation = "horizontal";
+        modules = [
+          "custom/drawer"
+          "tray"
+        ];
+        drawer = {
+          click-to-reveal = true;
+          transition-duration = 100;
+        };
       };
     };
   };
-};
 }
