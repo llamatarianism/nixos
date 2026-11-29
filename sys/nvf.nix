@@ -90,7 +90,7 @@
             enable = true;
             treesitter.enable = true;
             lsp.enable = true;
-          }
+          };
         };
 
         lineNumberMode = "number";
