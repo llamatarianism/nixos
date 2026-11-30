@@ -15,7 +15,7 @@
     input = {
       keyboard.layout = "gb";
       focus.follows_mouse = "sloppy";
-      cursor.theme = "Hackneyed-Dark";
+      cursor.theme = "Adwaita";
     };
 
     output."LG Electronics LG ULTRAGEAR 103NTVSGK735" = {

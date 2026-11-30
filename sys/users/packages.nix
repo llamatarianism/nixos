@@ -8,6 +8,7 @@
     gimp
     adw-gtk3
     gruvbox-gtk-theme
+    adwaita-icon-theme
     morewaita-icon-theme
     bibata-cursors
     hackneyed

@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   programs.steam.enable = true;
-  programs.steam.extraPackages = [ pkgs.bibata-cursors ];
+  programs.steam.extraPackages = [ pkgs.adwaita-icon-theme ];
 
   programs.fish.enable = true;
 

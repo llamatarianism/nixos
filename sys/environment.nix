@@ -31,7 +31,7 @@
   ];
 
   environment.variables = {
-    XCURSOR_THEME = "Hackneyed-Dark";
+    XCURSOR_THEME = "Adwaita";
     XCURSOR_SIZE = "24";
     QT_XCB_GL_INTEGRATION = "none";
     EDITOR = "nvim";
