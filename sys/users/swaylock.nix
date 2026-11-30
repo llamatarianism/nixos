@@ -1,5 +1,6 @@
 { lib, ... }:
 {
+  security.pam.services.swaylock = {};
   hjem.users.lune.files.".config/swaylock/config" = {
     generator = lib.generators.toKeyValue {
       mkKeyValue = k: v: if v == true then k else "${k}=${toString v}";
