@@ -32,5 +32,9 @@
   environment.variables = {
     XCURSOR_THEME = "Bibata-Modern-Classic";
     XCURSOR_SIZE = "24";
+    QT_XCB_GL_INTEGRATION = "none";
+    EDITOR = "nvim";
+    VISUAL = "nvim";
+    TERM = "foot";
   };
 }
