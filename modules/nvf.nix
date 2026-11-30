@@ -84,13 +84,28 @@
               end
             '';
           }
+          {
+            event = [ "VimEnter" ];
+            callback = lib.generators.mkLuaInline ''
+               function(data)
+                 if vim.fn.isdirectory(data.file) == 1 then
+                   vim.cmd.cd(data.file)
+                   require("nvim-tree.api").tree.open()
+                 end
+               end
+            '';
+          }
         ];
 
         filetree.nvimTree = {
           enable = true;
           openOnSetup = false;
-          setupOpts.disable_netrw = true;
+          setupOpts = {
+            disable_netrw = true;
+            hijack_netrw = true;
+          };
         };
+
         ui.nvim-highlight-colors.enable = true;
         autopairs.nvim-autopairs.enable = true;
 
