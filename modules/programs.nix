@@ -1,5 +1,6 @@
 { pkgs, ... }:
 {
+  programs.tack.enable = true;
   programs.steam.enable = true;
   programs.steam.extraPackages = [ pkgs.adwaita-icon-theme ];
 

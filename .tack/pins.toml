@@ -1,0 +1,26 @@
+[all_follow]
+nixpkgs = "nixpkgs"
+
+[inputs.nixpkgs]
+url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+
+[inputs.hjem]
+url = "github:feel-co/hjem"
+
+[inputs.microfetch]
+url = "github:notashelf/microfetch/543a1597baf680762bdf72e33efe1e267ad6a847"
+type = "fetch"
+
+[inputs.nvf]
+url = "github:notashelf/nvf"
+
+[inputs.tidal-nvim]
+url = "github:grddavies/tidal.nvim"
+type = "fetch"
+
+[inputs.umbriel]
+url = "github:noctalia-dev/umbriel/cachix"
+exclude_follow = "nixpkgs"
+
+[inputs.xremap]
+url = "github:xremap/nix-flake"
