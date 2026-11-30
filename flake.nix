@@ -13,14 +13,17 @@
       url = "github:notashelf/microfetch/543a1597baf680762bdf72e33efe1e267ad6a847";
       flake = false;
     };
-    umbriel.url = "github:noctalia-dev/umbriel/cachix";
-    nordend = {
-      url = "github:pankaspe/nordend-fm";
+    umbriel = {
+      url = "github:Doosty/umbriel/ghost-drag-swap";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     xremap = {
       url = "github:xremap/nix-flake";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    tidal-nvim = {
+      url = "github:grddavies/tidal.nvim";
+      flake = false;
     };
   };
 
@@ -36,7 +39,7 @@
         inputs.hjem.nixosModules.default
         inputs.nvf.nixosModules.default
 	    ]
-      ++ importTree ./sys;
+      ++ importTree ./modules;
     };
   };
 }

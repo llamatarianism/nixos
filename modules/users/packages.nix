@@ -15,7 +15,6 @@
     bitwarden-cli
     bitwarden-desktop
     bat
-    nordend
     qimgv
     mako
     waybar
@@ -49,5 +48,6 @@
     yt-dlp
     nicotine-plus
     audacity
+    yazi
   ];
 }

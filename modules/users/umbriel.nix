@@ -95,7 +95,7 @@
 
       windows_move = {
         curve = "md3_standard";
-        duration_ms = 200;
+        duration_ms = 300;
       };
 
       workspaces = {

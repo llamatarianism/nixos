@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, lib, inputs, ... }:
 {
   programs.nvf = {
     enable = true;
@@ -12,6 +12,46 @@
           gruvbox-material = {
             package = gruvbox-material;
             setup = "vim.cmd(\"colorscheme gruvbox-material\")";
+          };
+          tidal-nvim = {
+            package = pkgs.vimUtils.buildVimPlugin {
+              pname = "tidal-nvim";
+              version = "unstable";
+              src = inputs.tidal-nvim;
+            };
+            setup = ''
+              require("tidal").setup({
+                boot = {
+                  tidal = {
+                    cmd = "tidal-cycles",
+                    args = {
+                      "-v0",
+                    },
+                    file = vim.api.nvim_get_runtime_file("bootfiles/BootTidal.hs", false)[1],
+                    enabled = true,
+                  },
+                  sclang = {
+                    cmd = "sclang",
+                    args = {},
+                    file = vim.api.nvim_get_runtime_file("bootfiles/BootSuperDirt.scd", false)[1],
+                    enabled = false,
+                  },
+                  split = "v",
+                },
+                mappings = {
+                  send_line = { mode = { "i", "n" }, key = "<S-CR>" },
+                  send_visual = { mode = { "x" }, key = "<S-CR>" },
+                  send_block = { mode = { "i", "n", "x" }, key = "<M-CR>" },
+                  send_node = { mode = "n", key = "<leader><CR>" },
+                  send_silence = { mode = "n", key = "<leader>d" },
+                  send_hush = { mode = "n", key = "<leader><Esc>" },
+                },
+                selection_highlight = {
+                  highlight = { link = "IncSearch" },
+                  timeout = 150,
+                },
+              })
+            '';
           };
         };
 
@@ -41,7 +81,7 @@
                 vim.opt_local.shiftwidth = 2
                 vim.opt_local.softtabstop = 2
                 vim.opt_local.expandtab = true
-	      end
+              end
             '';
           }
         ];
@@ -49,6 +89,7 @@
         filetree.nvimTree = {
           enable = true;
           openOnSetup = false;
+          setupOpts.disable_netrw = true;
         };
         ui.nvim-highlight-colors.enable = true;
         autopairs.nvim-autopairs.enable = true;
@@ -57,18 +98,25 @@
         visuals.nvim-web-devicons.setupOpts.color_icons = false;
         statusline.lualine = {
           enable = true;
-          setupOpts.sections = {
-            lualine_a = [
-              {
-                "@1" = "mode";
-                icons_enabled = true;
-                separator = {
-                  left = "";
-                  right = "";
-                };
-              }
-            ];
-            lualine_x = [ "" ]; # disable LSP indicator
+          setupOpts = {
+            sections = {
+              lualine_a = [ "mode" ];
+              lualine_b = [ "branch" "diff" "diagnostics" ];
+              lualine_c = [ "filename" ];
+              lualine_x = [ "filetype" ];
+              lualine_y = [ "progress" ];
+              lualine_z = [ "location" ];
+            };
+            options = {
+              component_separators = {
+                left = "";
+                right = "";
+              };
+              section_separators = {
+                left = "";
+                right = "";
+              };
+            };
           };
         };
 
@@ -93,7 +141,7 @@
           };
         };
 
-        lineNumberMode = "number";
+        lineNumberMode = "relNumber";
 
         keymaps = [
           {
