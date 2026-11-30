@@ -27,10 +27,11 @@
     vlc
     foot
     tree
+    ripgrep
   ];
 
   environment.variables = {
-    XCURSOR_THEME = "Bibata-Modern-Classic";
+    XCURSOR_THEME = "Hackneyed-Dark";
     XCURSOR_SIZE = "24";
     QT_XCB_GL_INTEGRATION = "none";
     EDITOR = "nvim";

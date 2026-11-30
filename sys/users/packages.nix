@@ -10,6 +10,7 @@
     gruvbox-gtk-theme
     morewaita-icon-theme
     bibata-cursors
+    hackneyed
     bitwarden-cli
     bitwarden-desktop
     bat

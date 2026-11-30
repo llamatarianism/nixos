@@ -8,12 +8,14 @@
       "bw serve --hostname 127.0.0.1 --port 8087"
       "wallpaper_random"
       "foot --server"
+      "systemctl --user restart xremap"
     ];
     general.show_cheatsheet = false;
     
     input = {
       keyboard.layout = "gb";
       focus.follows_mouse = "sloppy";
+      cursor.theme = "Hackneyed-Dark";
     };
 
     output."LG Electronics LG ULTRAGEAR 103NTVSGK735" = {
