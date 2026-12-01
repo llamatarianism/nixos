@@ -36,6 +36,14 @@
         blur_optimized = false;
       }
       {
+        match.is_focused = false;
+        opacity = 0.95;
+      }
+      {
+        match.is_focused = true;
+        opacity = 1.0;
+      }
+      {
         match.app_id = "steam";
         default_floating = true;
       }
@@ -48,10 +56,6 @@
         default_floating = true;
         default_floating_size_px = { width = 576; height = 600; };
         default_position = { x = 112; y = 0; anchor = "center"; };
-      }
-      {
-        match.app_id = "limusic";
-        blur = false;
       }
     ];
 
@@ -67,14 +71,16 @@
     };
 
     appearance = {
-      corner_radius = 12;
+      corner_radius = 0;
       border_width  = 0;
       drag_opacity  = 0.4;
       blur.radius = 3;
+      shadow.enabled = false;
     };
 
 
     animation = {
+      enabled = false;
       beziers = {
         md3_standard = [ 0.2  0.0 0.0 1.0  ];
         md3_decel    = [ 0.05 0.7 0.1 1.0  ];

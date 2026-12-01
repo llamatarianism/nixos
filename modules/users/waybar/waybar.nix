@@ -6,7 +6,7 @@
     value = {
       on_sigusr1 = "reload";
       layer = "top"; 
-      # position = "bottom";
+      position = "bottom";
       height = 30; 
       spacing = 4;
       modules-left = [
