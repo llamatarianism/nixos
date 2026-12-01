@@ -20,7 +20,11 @@ type = "fetch"
 
 [inputs.umbriel]
 url = "github:noctalia-dev/umbriel/cachix"
-exclude_follow = "nixpkgs"
+exclude_follow = [ "nixpkgs"]
 
 [inputs.xremap]
 url = "github:xremap/nix-flake"
+
+[inputs.nsxiv]
+url = "github:nsxiv/nsxiv/054859b95ee195949143e70c1920c46bb2a8de3f"
+type = "fetch"

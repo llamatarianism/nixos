@@ -1,0 +1,81 @@
+set $mod Mod4
+set $term footclient
+
+output "LG Electronics LG ULTRAGEAR 103NTVSGK735" mode 2560x1440@144Hz
+
+seat seat0 xcursor_theme Adwaita 24
+floating_modifier $mod normal
+
+input "type:keyboard" {
+    xkb_layout "gb"
+}
+
+focus_follows_mouse yes
+
+default_border none
+default_floating_border none
+gaps inner 20
+gaps outer 0
+
+exec_always autotiling
+exec waybar
+exec mako
+exec keyd-application-mapper -dv
+exec bw serve --hostname 127.0.0.1 --port 8087
+exec wallpaper_random
+exec foot --server
+exec systemctl --user restart xremap
+
+bindsym $mod+c kill
+bindsym $mod+f fullscreen toggle
+bindsym $mod+v floating toggle
+bindsym $mod+j mark swap, focus left, swap container with mark swap
+bindsym $mod+Alt+Right focus right
+
+bindsym --whole-window $mod+button5 workspace next
+bindsym --whole-window $mod+button4 workspace prev
+
+bindsym $mod+q exec $term
+bindsym $mod+m exec $term -e rmpc
+bindsym $mod+r exec launcher
+bindsym $mod+d exec power_menu
+bindsym $mod+e exec quick_edit
+bindsym $mod+l exec swaylock
+bindsym $mod+p exec bitwarden_server
+bindsym $mod+a exec noctalia msg panel-toggle clipboard
+bindsym $mod+s exec screenshot
+bindsym $mod+Shift+s exec screenshot 1
+bindsym $mod+w exec wallpaper_selector
+bindsym $mod+Shift+w exec wallpaper_random
+
+bindsym $mod+Space exec playerctl play-pause
+bindsym $mod+Tab exec playerctl next
+bindsym $mod+Backspace exec playerctl previous
+
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+
+for_window [app_id="steam"] floating enable
+for_window [app_id="steam" title="^Steam$"] floating disable
+
+for_window [title="nsxiv"] floating enable, resize set 576 600, move position center, move right 112px
+
+
+

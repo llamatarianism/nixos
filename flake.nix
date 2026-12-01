@@ -2,7 +2,7 @@
   outputs = { self }: 
   let
     inputs = import ./.tack;
-    lib = nixpkgs.lib;
+    lib = inputs.nixpkgs.lib;
     importTree = import ./import-tree.nix { inherit lib; };
   in
   {
