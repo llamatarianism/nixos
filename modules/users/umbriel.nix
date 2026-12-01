@@ -28,6 +28,7 @@
       mode = "dwindle";
       gap = 20;
       dwindle.new_toward_cursor = true;
+      drag_move_swap = true;
     };
 
     window_rule = [

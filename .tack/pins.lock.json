@@ -6,7 +6,7 @@
     "nsxiv": "github:nsxiv/nsxiv/054859b95ee195949143e70c1920c46bb2a8de3f",
     "nvf": "github:notashelf/nvf",
     "tidal-nvim": "github:grddavies/tidal.nvim",
-    "umbriel": "github:noctalia-dev/umbriel/cachix",
+    "umbriel": "github:noctalia-dev/umbriel",
     "xremap": "github:xremap/nix-flake"
   },
   "hjem": {
@@ -55,9 +55,9 @@
     "type": "github",
     "owner": "notashelf",
     "repo": "nvf",
-    "rev": "36c2bc3995208871b1e631a82ab078770c6d6ee1",
-    "narHash": "sha256-q46KN+QmrbACln5iX/I7V7Ho6oQLKJmSK2CLc0SZmxs=",
-    "lastModified": 1795910339,
+    "rev": "023d0142494ae6a62e6ae41e757fbc12be1271c9",
+    "narHash": "sha256-s8CWzWubnhhStUpq478VD0RUujxd1RlR2Xevf1els4A=",
+    "lastModified": 1796154421,
     "public": true
   },
   "tidal-nvim": {
@@ -77,10 +77,24 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "umbriel",
-    "rev": "b8ec2a2d469e0f4f97d6446c1fba65ebf6ecbac4",
-    "narHash": "sha256-9bLUOmDsx3nv3Q/gPo3cCE/5CWgrDvC4/7eYbAZrGQQ=",
-    "lastModified": 1796151164,
-    "public": true
+    "rev": "ec129eb511d1d46eee31a63fdc0f9f39c9e35381",
+    "narHash": "sha256-0so/bKthyEswRKChfflYDKU9L5XnyjxsDoGnFTHDseI=",
+    "lastModified": 1796153352,
+    "patched": {
+      "path": "/nix/store/3lcdbw7hwrcm77z98jj7kg8sw9gajf4q-source",
+      "narHash": "sha256-g7U086ufdKoRaUTjo92eKd60zuZldLLwLvD30LvP8l4=",
+      "lastModified": 1796153352,
+      "patches": [
+        {
+          "source": "https://github.com/noctalia-dev/umbriel/pull/955.patch",
+          "url": "https://github.com/noctalia-dev/umbriel/pull/955.patch",
+          "file": "patches/umbriel/pr-955.patch",
+          "sha256": "23943b89b6d43dbb29920015faabcb7c4bcd02f5aab5cc5c2f07c3f507109c78",
+          "head": "1b4aa9ca60796ee6e0a55e166c445fdfb5b06f2d"
+        }
+      ],
+      "diff": "a022b498b819c502c63d7c9da1727ba112c3003c2854f4b93b87609928d962ea"
+    }
   },
   "xremap": {
     "type": "github",

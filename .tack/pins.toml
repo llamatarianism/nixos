@@ -19,8 +19,8 @@ url = "github:grddavies/tidal.nvim"
 type = "fetch"
 
 [inputs.umbriel]
-url = "github:noctalia-dev/umbriel/cachix"
-exclude_follow = [ "nixpkgs"]
+url = "github:noctalia-dev/umbriel"
+patches = ["https://github.com/noctalia-dev/umbriel/pull/955.patch"]
 
 [inputs.xremap]
 url = "github:xremap/nix-flake"
