@@ -19,7 +19,6 @@
       modules-right = [
         "group/tray"
         "custom/weather"
-        "custom/sep"
         "pulseaudio"
         "custom/sep"
         "memory"

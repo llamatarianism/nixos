@@ -5,6 +5,7 @@ icon_list=(' '  ' '  '󰖐 '  '󰖐 '  ''   ' ' ' '  '󰖔 ' ' ' 
 
 weather="$(curl -sf --max-time 5 --retry 3 --retry-delay 2 https://wttr.in/?format=j2)" || exit 1
 
+
 read -r temp icon < <(
   printf '%s' "$weather" | jq -r '
     .current_condition[0] // empty |
@@ -18,5 +19,4 @@ if [[ "$temp" = "-0" ]]; then
   temp="0"
 fi
 
-
-printf '%s\n' "${icon_list[10#$icon - 1]}$temp°C"
+printf '%s%s°C / \n' "${icon_list[10#$icon - 1]}" "$temp"
