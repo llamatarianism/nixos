@@ -39,7 +39,7 @@ diff --git a/docs/user/layout.md b/docs/user/layout.md
 diff --git a/docs/user/pointer-and-focus.md b/docs/user/pointer-and-focus.md
 --- a/docs/user/pointer-and-focus.md
 +++ b/docs/user/pointer-and-focus.md
-@@ -64,6 +64,9 @@
+@@ -65,6 +65,9 @@
  ## Move and resize with the mouse
  
  ```toml
@@ -49,7 +49,7 @@ diff --git a/docs/user/pointer-and-focus.md b/docs/user/pointer-and-focus.md
  [input]
  client_window_drag = true
  window_drag_toggle = "none"
-@@ -70,7 +73,7 @@
+@@ -71,7 +74,7 @@
  mod_right_double_click = "none"
  ```
  
@@ -58,7 +58,7 @@ diff --git a/docs/user/pointer-and-focus.md b/docs/user/pointer-and-focus.md
  - Floating windows resize from their edges and corners without a modifier, with or without a title bar.
  - Mod+right-drag resizes tiled windows from the nearest edge or corner.
  - A floating window dropped mostly off-screen slides back until at least a quarter of it is visible.
-@@ -78,6 +81,13 @@
+@@ -79,6 +82,13 @@
  
  `client_window_drag = false` ignores move requests from applications, such as dragging their own title bar or the empty tab strip of a browser. Resizing from their borders and tearing off tabs still work.
  
@@ -75,7 +75,7 @@ diff --git a/docs/user/pointer-and-focus.md b/docs/user/pointer-and-focus.md
 diff --git a/examples/config.toml b/examples/config.toml
 --- a/examples/config.toml
 +++ b/examples/config.toml
-@@ -299,6 +299,11 @@
+@@ -304,6 +304,11 @@
  # or borders. The window-toggle-maximize action is unaffected.
  # client_maximize = "column"
  
@@ -98,7 +98,7 @@ diff --git a/src/config/config.h b/src/config/config.h
      struct Scrolling {
        std::optional<double> defaultExtentFraction;
        bool centerUnderfullStrip = true;
-@@ -1081,6 +1082,7 @@
+@@ -1084,6 +1085,7 @@
        std::vector<double> extentPresets{1.0 / 3, 0.5, 2.0 / 3};
        FullscreenExitScope newExitsFullscreen = FullscreenExitScope::None;
        ClientMaximize clientMaximize = ClientMaximize::Column;
@@ -1243,7 +1243,7 @@ diff --git a/src/scene/hint_rect.h b/src/scene/hint_rect.h
 diff --git a/src/server/server.cpp b/src/server/server.cpp
 --- a/src/server/server.cpp
 +++ b/src/server/server.cpp
-@@ -1708,6 +1708,8 @@
+@@ -1718,6 +1718,8 @@
    void Server::hideInsertHint() {
      if (m_insertHint != nullptr) {
        m_insertHint->hideImmediate();
@@ -1255,7 +1255,7 @@ diff --git a/src/server/server.cpp b/src/server/server.cpp
 diff --git a/src/server/server_events.cpp b/src/server/server_events.cpp
 --- a/src/server/server_events.cpp
 +++ b/src/server/server_events.cpp
-@@ -2781,7 +2781,7 @@
+@@ -2787,7 +2787,7 @@
      }
      m_effects.removeOutput(output);
      if (m_insertHint != nullptr && m_insertHint->output() == output) {
@@ -1267,7 +1267,7 @@ diff --git a/src/server/server_events.cpp b/src/server/server_events.cpp
 diff --git a/src/view/view.h b/src/view/view.h
 --- a/src/view/view.h
 +++ b/src/view/view.h
-@@ -475,6 +475,8 @@
+@@ -476,6 +476,8 @@
      void applyFullscreenLayout(bool animate = false);
      // Compositor-driven fullscreen toggle (keybind); client requests use handleRequestFullscreen.
      void toggleFullscreen();
@@ -1276,7 +1276,7 @@ diff --git a/src/view/view.h b/src/view/view.h
      void applyDeferredUnfullscreen();
      void setMaximizedToEdges(bool maximized, bool animate = true);
      void toggleMaximizedToEdges();
-@@ -776,6 +778,9 @@
+@@ -782,6 +784,9 @@
      // Cursor owns when a drag starts and ends; View owns the scene invariants
      // for the temporary global presentation and its resting presentation.
      void enterDragPresentation(bool preservePendingSize = false);
@@ -1330,7 +1330,7 @@ diff --git a/src/view/view_animation.cpp b/src/view/view_animation.cpp
    bool View::beginDragPhysics(double localX, double localY) {
      // Null while animations or physics are off, or when the program failed to compile: the window stays rigid.
      if (effectRegistry().deformationShader() == nullptr) {
-@@ -1417,13 +1429,18 @@
+@@ -1424,13 +1436,18 @@
  
    void View::applyPresentation(const wlr_box& target) {
      const bool committedSize = presentsCommittedSize();
@@ -1354,7 +1354,7 @@ diff --git a/src/view/view_animation.cpp b/src/view/view_animation.cpp
 diff --git a/src/view/view_state.cpp b/src/view/view_state.cpp
 --- a/src/view/view_state.cpp
 +++ b/src/view/view_state.cpp
-@@ -563,6 +563,14 @@
+@@ -570,6 +570,14 @@
      setFullscreen(fullscreen);
    }
  

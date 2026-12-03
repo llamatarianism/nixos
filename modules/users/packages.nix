@@ -1,7 +1,22 @@
 { pkgs, inputs, ... }:
 {
   users.users.lune.packages = with pkgs; [
-    discord
+    (pkgs.discord.override {
+      unwrappedDiscord = pkgs.discord.unwrappedDiscord.overrideAttrs (old: {
+        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.jq ];
+        postInstall = (old.postInstall or "") + ''
+          for dir in $out/opt/*; do
+            if [ -f "$dir/resources/build_info.json" ]; then
+              jq '. + {
+                "disableUpdater": true,
+                "localModulesRoot": "${placeholder "out"}/opt/Discord/modules"
+              }' "$dir/resources/build_info.json" > "$dir/resources/build_info.json.tmp"
+              mv "$dir/resources/build_info.json.tmp" "$dir/resources/build_info.json"
+            fi
+          done
+        '';
+      });
+    })
     firefox
     protonmail-desktop
     ollama

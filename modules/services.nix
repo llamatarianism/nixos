@@ -17,6 +17,7 @@ in
 	    ExecStartPre = "${pkgs.coreutils}/bin/printf '%%b' '\\e]P0${bg}\\e]P7${fg}\\ec'";
 	  };
   };
+  systemd.services."kmsconvt@".restartIfChanged = false;
   
   services.dbus.enable = true;
   

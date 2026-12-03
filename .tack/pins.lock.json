@@ -42,10 +42,10 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1132319.e713fda5ec9f/nixexprs.tar.zst?lastModified=1795911899&rev=e713fda5ec9fad59317d86214b1ee646a11896ea",
-    "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
-    "narHash": "sha256-SBSMjrMszjivAkz/ppocNu6AF7GIxCeLJvV/V5C1fTg=",
-    "lastModified": 1795911899
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.zst?lastModified=1796087880&rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4=",
+    "lastModified": 1796087880
   },
   "nsxiv": {
     "type": "github",
@@ -64,9 +64,9 @@
     "type": "github",
     "owner": "notashelf",
     "repo": "nvf",
-    "rev": "023d0142494ae6a62e6ae41e757fbc12be1271c9",
-    "narHash": "sha256-s8CWzWubnhhStUpq478VD0RUujxd1RlR2Xevf1els4A=",
-    "lastModified": 1796154421,
+    "rev": "9dc5dde27c3b41162f0762d6ad216e611c323379",
+    "narHash": "sha256-2+JsZxR3GzRDrThGKZOyG+LMeAfH0stib7RLyY8xbZ0=",
+    "lastModified": 1796224063,
     "public": true
   },
   "tidal-nvim": {
@@ -86,13 +86,13 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "umbriel",
-    "rev": "ec129eb511d1d46eee31a63fdc0f9f39c9e35381",
-    "narHash": "sha256-0so/bKthyEswRKChfflYDKU9L5XnyjxsDoGnFTHDseI=",
-    "lastModified": 1796153352,
+    "rev": "f38b0ea2f2f458cec8b98aed1a9c060f81c2b516",
+    "narHash": "sha256-smjII55vdc1SMJcR+n89akg1eAFURdu3qjtXCeWnKFc=",
+    "lastModified": 1796268442,
     "patched": {
-      "path": "/nix/store/3lcdbw7hwrcm77z98jj7kg8sw9gajf4q-source",
-      "narHash": "sha256-g7U086ufdKoRaUTjo92eKd60zuZldLLwLvD30LvP8l4=",
-      "lastModified": 1796153352,
+      "path": "/nix/store/m9ns57rq2bfkkyhynymn302kqyg4zirl-source",
+      "narHash": "sha256-hqp5iLxv+1yI8Q1uy5jAwCrJyEFekjLmgHIpOHcYiOs=",
+      "lastModified": 1796268442,
       "patches": [
         {
           "source": "https://github.com/noctalia-dev/umbriel/pull/955.patch",
@@ -102,7 +102,7 @@
           "head": "1b4aa9ca60796ee6e0a55e166c445fdfb5b06f2d"
         }
       ],
-      "diff": "a022b498b819c502c63d7c9da1727ba112c3003c2854f4b93b87609928d962ea"
+      "diff": "fe3aa068ad7970aee9932d9476e809659bb24e25b965adeca11450f29265d3f5"
     }
   },
   "xremap": {

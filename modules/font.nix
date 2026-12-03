@@ -7,7 +7,7 @@
       noto-fonts-cjk-sans
       noto-fonts-cjk-serif
       noto-fonts-color-emoji
-      nerd-fonts.sauce-code-pro
+      nerd-fonts.jetbrains-mono
       nerd-fonts.intone-mono
       alegreya
 	    cantarell-fonts
@@ -20,7 +20,7 @@
       enable = true;
   	  defaultFonts = {
         emoji = [ "Noto Color Emoji" ];
-        monospace = [ "IntoneMono NFP" "SauceCodePro Nerd Font Propo" ];
+        monospace = [ "IntoneMono NFP" "Jetbrains Mono NFP" ];
         sansSerif = [ "Cantarell" "Roboto" "Noto Sans" ];
         serif = [ "Noto Serif CJK JP" ];
       };

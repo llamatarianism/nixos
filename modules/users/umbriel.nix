@@ -74,9 +74,13 @@
     appearance = {
       corner_radius = 0;
       border_width  = 0;
-      drag_opacity  = 0.4;
-      blur.radius = 3;
+      drag_opacity  = 0.6;
       shadow.enabled = false;
+      blur = {
+        enabled = true;
+        optimized = false;
+        radius = 3;
+      };
     };
 
 
@@ -117,7 +121,6 @@
     };
 
     keybinds = {
-      "Mod"           = "overview-toggle";
       "Mod+Q"         = "spawn footclient";
       "Mod+C"         = "window-close";
       "Mod+R"         = "spawn launcher";
