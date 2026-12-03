@@ -28,3 +28,6 @@ url = "github:xremap/nix-flake"
 [inputs.nsxiv]
 url = "github:nsxiv/nsxiv/054859b95ee195949143e70c1920c46bb2a8de3f"
 type = "fetch"
+
+[inputs.bootvine]
+url = "git+https://codeberg.org/wvhulle/bootvine"

@@ -1,5 +1,6 @@
 {
   "$declared": {
+    "bootvine": "git+https://codeberg.org/wvhulle/bootvine",
     "hjem": "github:feel-co/hjem",
     "microfetch": "github:notashelf/microfetch/543a1597baf680762bdf72e33efe1e267ad6a847",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
@@ -8,6 +9,14 @@
     "tidal-nvim": "github:grddavies/tidal.nvim",
     "umbriel": "github:noctalia-dev/umbriel",
     "xremap": "github:xremap/nix-flake"
+  },
+  "bootvine": {
+    "type": "git",
+    "url": "https://codeberg.org/wvhulle/bootvine",
+    "ref": "HEAD",
+    "rev": "1859abddbea460686ce12e84581a3ef2116190fe",
+    "narHash": "sha256-pG3ZNAY7Ykp6zJqF9mZpTuLOSLmOqwjK5u0nFeFs4H8=",
+    "lastModified": 1796242872
   },
   "hjem": {
     "type": "github",
