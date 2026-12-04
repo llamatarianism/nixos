@@ -3,7 +3,7 @@ let
     Settings = {
       gtk-theme-name = "Gruvbox-Light";
       gtk-icon-theme-name = "MoreWaita";
-      gtk-font-name = "Adwaita Sans 11";
+      gtk-font-name = "IntoneMono Nerd Font 12";
       gtk-cursor-theme-name = "Adwaita";
       gtk-cursor-theme-size = "24";
       gtk-sound-theme-name = "freedesktop";

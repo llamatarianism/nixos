@@ -10,4 +10,15 @@
     enable = true;
     ui.enable = true;
   };
+
+  programs.dconf = {
+    enable = true;
+    profiles.user.databases = [
+      {
+        settings."org/gnome/desktop/interface" = {
+          font-name = "IntoneMono Nerd Font 12";
+        };
+      }
+    ];
+  };
 }

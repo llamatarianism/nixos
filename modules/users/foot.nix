@@ -8,6 +8,7 @@
       };
 
       colors-dark = {
+        blur = "yes";
         background = "1d2021"; # dark hard
         foreground = "fbf1c7";
 

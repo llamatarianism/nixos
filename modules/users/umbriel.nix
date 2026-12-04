@@ -18,7 +18,7 @@
       cursor.theme = "Adwaita";
     };
 
-    output."LG Electronics LG ULTRAGEAR 103NTVSGK735" = {
+    output."lg electronics lg ultragear 103ntvsgk735" = {
       mode = "2560x1440@144";
       workspace_axis = "horizontal";
       min_workspaces = 3;
@@ -35,6 +35,7 @@
       {
         blur = true;
         blur_optimized = false;
+        blur_ignore_alpha = 0.01;
       }
       {
         match.is_focused = false;
@@ -55,7 +56,7 @@
       {
         match.title = "nsxiv";
         default_floating = true;
-        default_floating_size_px = { width = 576; height = 600; };
+        default_floating_size_px = { width = 600; height = 600; };
         default_position = { x = 112; y = 0; anchor = "center"; };
       }
     ];
@@ -64,6 +65,11 @@
       background_blur = false;
       workspace_wallpaper = false;
       shortcuts = false;
+    };
+
+    colors.border = {
+      focused = "#7c6f64ff";
+      unfocused = "#504945";
     };
 
     colors.overview = {
@@ -79,7 +85,13 @@
       blur = {
         enabled = true;
         optimized = false;
-        radius = 3;
+        passes = 2;
+        radius = 5;
+        client_requests = false;
+        noise = 0.05;
+        contrast = 0.6;
+        brightness = 0.75;
+        saturation = 1;
       };
     };
 
