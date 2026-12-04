@@ -86,7 +86,7 @@ button:hover {
 #workspaces button {
     padding: 0 5px;
     background-color: transparent;
-    color: @fg2;
+    color: @fg;
 }
 
 #workspaces button:hover {
@@ -97,7 +97,6 @@ button:hover {
 #workspaces button.focused, #workspaces button.active {
     color: @bg;
     background-color: @aqua;
-    box-shadow: inset 0 1px 0 0 @aqua-dim;
 }
 
 #workspaces button.urgent {

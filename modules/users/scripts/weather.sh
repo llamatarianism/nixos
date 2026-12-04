@@ -19,4 +19,4 @@ if [[ "$temp" = "-0" ]]; then
   temp="0"
 fi
 
-printf '%s%s°C / \n' "${icon_list[10#$icon - 1]}" "$temp"
+printf '%s%s°C /\n' "${icon_list[10#$icon - 1]}" "$temp"

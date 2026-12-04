@@ -131,10 +131,10 @@
       "Mod+J"         = "window-focus-down";
       "Mod+K"         = "window-focus-up";
       "Mod+L"         = "window-focus-right";
-      "Mod+Alt+H"     = "window-move-left";
-      "Mod+Alt+J"     = "window-move-down";
-      "Mod+Alt+K"     = "window-move-up";
-      "Mod+Alt+L"     = "window-move-right";
+      "Mod+Shift+H"   = "window-move-left";
+      "Mod+Shift+J"   = "window-move-down";
+      "Mod+Shift+K"   = "window-move-up";
+      "Mod+Shift+L"   = "window-move-right";
       "Mod+Shift+W"   = "spawn wallpaper_random";
       "Mod+WheelUp"   = "workspace-previous";
       "Mod+WheelDown" = "workspace-next";

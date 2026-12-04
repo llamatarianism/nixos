@@ -20,6 +20,9 @@
         selection-match = "d65d0eff";
         match = "d65d0eff";
       };
+      border = {
+        radius = 0;
+      };
     };
   };
 }

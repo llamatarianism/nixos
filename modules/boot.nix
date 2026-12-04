@@ -3,7 +3,8 @@
     loader.systemd-boot.enable = true;
     loader.systemd-boot.consoleMode = "max";
     loader.efi.canTouchEfiVariables = true;
-    kernelModules = [ "uinput" "i915" ];
+    kernelModules = [ "uinput" ];
+    kernelParams = [ "video=DP-1:2560X1440@60" ];
   };
 
   services.kmscon.enable = true;
