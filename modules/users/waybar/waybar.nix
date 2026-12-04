@@ -37,10 +37,12 @@
           "firefox (.*) — Mozilla Firefox" = "󰈹 $1";
           "discord (.*) - Discord" = " $1";
           "gimp (.*) – GIMP" = " $1";
-          "footclient (?!(n?vim|vi) )(.*)" = " $2";
+          "footclient rmpc.*" = "󰎆 rmpc";
           "footclient (n?vim|vi) (.*)" = " $2";
+          "footclient (?!(n?vim|vi|rmpc)\\b)(.*)" = " $2";
           "Steam" = " Steam";
           "Steam (.*)"  = " $1";
+          "dev.noctalia.luciole (.*)" = " $1"; 
         };
       };
       tray = {
@@ -56,6 +58,10 @@
       };
       memory = {
         format = " {used:0.1f}G";
+      };
+      cpu = {
+        format = " {usage:2}%";
+        interval = 1;
       };
       pulseaudio = {
         format = "{icon} {volume}%";

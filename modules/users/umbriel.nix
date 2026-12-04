@@ -146,7 +146,7 @@
       "Mod+Space"     = "spawn playerctl play-pause";
       "Mod+Alt+Right" = "column-focus-tab-next";
       "Mod+V"         = "window-toggle-floating";
-      "Mod+M"         = "spawn footclient -e rmpc";
+      "Mod+M"         = "spawn footclient -T rmpc rmpc";
       "Mod+F"         = "window-toggle-fullscreen";
       "Mod+1"         = "workspace-switch 1";
       "Mod+2"         = "workspace-switch 2";

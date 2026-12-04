@@ -39,7 +39,7 @@ diff --git a/docs/user/layout.md b/docs/user/layout.md
 diff --git a/docs/user/pointer-and-focus.md b/docs/user/pointer-and-focus.md
 --- a/docs/user/pointer-and-focus.md
 +++ b/docs/user/pointer-and-focus.md
-@@ -65,6 +65,9 @@
+@@ -66,6 +66,9 @@
  ## Move and resize with the mouse
  
  ```toml
@@ -49,7 +49,7 @@ diff --git a/docs/user/pointer-and-focus.md b/docs/user/pointer-and-focus.md
  [input]
  client_window_drag = true
  window_drag_toggle = "none"
-@@ -71,7 +74,7 @@
+@@ -72,7 +75,7 @@
  mod_right_double_click = "none"
  ```
  
@@ -58,7 +58,7 @@ diff --git a/docs/user/pointer-and-focus.md b/docs/user/pointer-and-focus.md
  - Floating windows resize from their edges and corners without a modifier, with or without a title bar.
  - Mod+right-drag resizes tiled windows from the nearest edge or corner.
  - A floating window dropped mostly off-screen slides back until at least a quarter of it is visible.
-@@ -79,6 +82,13 @@
+@@ -80,6 +83,13 @@
  
  `client_window_drag = false` ignores move requests from applications, such as dragging their own title bar or the empty tab strip of a browser. Resizing from their borders and tearing off tabs still work.
  
@@ -90,7 +90,7 @@ diff --git a/examples/config.toml b/examples/config.toml
 diff --git a/src/config/config.h b/src/config/config.h
 --- a/src/config/config.h
 +++ b/src/config/config.h
-@@ -162,6 +162,7 @@
+@@ -166,6 +166,7 @@
      std::vector<double> extentPresets{1.0 / 3, 0.5, 2.0 / 3};
      FullscreenExitScope newExitsFullscreen = FullscreenExitScope::None;
      ClientMaximize clientMaximize = ClientMaximize::Column;
@@ -98,7 +98,7 @@ diff --git a/src/config/config.h b/src/config/config.h
      struct Scrolling {
        std::optional<double> defaultExtentFraction;
        bool centerUnderfullStrip = true;
-@@ -1084,6 +1085,7 @@
+@@ -1088,6 +1089,7 @@
        std::vector<double> extentPresets{1.0 / 3, 0.5, 2.0 / 3};
        FullscreenExitScope newExitsFullscreen = FullscreenExitScope::None;
        ClientMaximize clientMaximize = ClientMaximize::Column;
@@ -117,7 +117,7 @@ diff --git a/src/config/fields_layout.cpp b/src/config/fields_layout.cpp
  #include <utility>
  #include <vector>
  
-@@ -198,7 +199,7 @@
+@@ -204,7 +205,7 @@
            boolean("scroll_switches_tabs", &Tabs::scrollSwitchesTabs),
            boolean("middle_click_closes", &Tabs::middleClickCloses),
        };
@@ -126,7 +126,7 @@ diff --git a/src/config/fields_layout.cpp b/src/config/fields_layout.cpp
            choice("mode", &L::mode, layoutModes()),
            integer("gap", 0, 500, &L::gap),
            table("struts", &L::struts, struts),
-@@ -232,6 +233,14 @@
+@@ -238,6 +239,14 @@
            table("stacking", &L::stacking, stacking),
            table("tabs", &L::tabs, tabs),
        };
@@ -155,7 +155,7 @@ diff --git a/src/config/resolve.cpp b/src/config/resolve.cpp
 diff --git a/src/input/cursor.cpp b/src/input/cursor.cpp
 --- a/src/input/cursor.cpp
 +++ b/src/input/cursor.cpp
-@@ -1074,6 +1074,14 @@
+@@ -1075,6 +1075,14 @@
      return grab != nullptr && grab->view == view && !grab->pending;
    }
  
@@ -170,7 +170,7 @@ diff --git a/src/input/cursor.cpp b/src/input/cursor.cpp
    bool Cursor::isDraggingIntoLayout() const {
      const auto* grab = std::get_if<MoveGrab>(&m_grab);
      return grab != nullptr && !grab->pending && grab->target == DragTarget::Tiled;
-@@ -1095,7 +1103,7 @@
+@@ -1096,7 +1104,7 @@
      return workspace != nullptr && grab != nullptr && grab->workspace == workspace;
    }
  
@@ -179,7 +179,7 @@ diff --git a/src/input/cursor.cpp b/src/input/cursor.cpp
      if (view == nullptr || !view->mapped() || button == 0) {
        return false;
      }
-@@ -1118,6 +1126,14 @@
+@@ -1119,6 +1127,14 @@
      // A pinned window is floating, but it remembers whether it was tiled when
      // it got pinned, and that is where unpinning it puts it back.
      const bool tiledUnderneath = tiled || (pinned && view->restoresTiledOnUnpin());
@@ -194,7 +194,7 @@ diff --git a/src/input/cursor.cpp b/src/input/cursor.cpp
      MoveGrab grab{
          .view = view,
          .offsetX = m_cursor->x - view->layoutX(),
-@@ -1141,6 +1157,7 @@
+@@ -1142,6 +1158,7 @@
          .startY = m_cursor->y,
          .lastX = m_cursor->x,
          .lastY = m_cursor->y,
@@ -202,7 +202,7 @@ diff --git a/src/input/cursor.cpp b/src/input/cursor.cpp
          .tabGroup = {},
      };
      if (grab.sourceWorkspace != nullptr) {
-@@ -1155,7 +1172,9 @@
+@@ -1156,7 +1173,9 @@
      m_grabButton = button;
      if (!grab.pending) {
        view->enterDragPresentation();
@@ -213,7 +213,7 @@ diff --git a/src/input/cursor.cpp b/src/input/cursor.cpp
      }
      updateInteractiveCursor(view);
      return true;
-@@ -1999,7 +2018,7 @@
+@@ -2000,7 +2019,7 @@
          }
        } else if (button == BTN_LEFT && keyboardFree) {
          m_server->focusView(hit->tab, FocusReason::PointerPress);
@@ -222,7 +222,7 @@ diff --git a/src/input/cursor.cpp b/src/input/cursor.cpp
            return;
          }
        } else if (
-@@ -2013,7 +2032,7 @@
+@@ -2014,7 +2033,7 @@
  
      if (button == BTN_LEFT && modHeld && view != nullptr) {
        m_server->focusView(view, FocusReason::Grab);
@@ -231,7 +231,7 @@ diff --git a/src/input/cursor.cpp b/src/input/cursor.cpp
          std::get<MoveGrab>(m_grab).carryTabGroup = true;
        }
        return;
-@@ -3063,6 +3082,10 @@
+@@ -3065,6 +3084,10 @@
        resetMode();
        return;
      }
@@ -242,7 +242,7 @@ diff --git a/src/input/cursor.cpp b/src/input/cursor.cpp
      grab->view->setDragPosition(
          static_cast<int>(m_cursor->x - grab->offsetX), static_cast<int>(m_cursor->y - grab->offsetY),
          grab->stackingLayout
-@@ -3088,7 +3111,9 @@
+@@ -3090,7 +3113,9 @@
  
    void Cursor::beginDrag(MoveGrab& grab) {
      bool restoredForMove = false;
@@ -253,7 +253,7 @@ diff --git a/src/input/cursor.cpp b/src/input/cursor.cpp
        restoredForMove = true;
        View* view = grab.view;
        const int width = view->floatingSize()[0];
-@@ -3107,7 +3132,7 @@
+@@ -3109,7 +3134,7 @@
      }
      m_lastTitleBarClick = {};
      grab.pending = false;
@@ -262,7 +262,7 @@ diff --git a/src/input/cursor.cpp b/src/input/cursor.cpp
        if (grab.carryTabGroup) {
          grab.tabGroup = liftTabGroup(*grab.sourceWorkspace, *grab.view);
          if (!grab.tabGroup.tabs.empty()) {
-@@ -3116,8 +3141,12 @@
+@@ -3118,8 +3143,12 @@
        }
        grab.sourceWorkspace->layoutDetach(grab.view);
      }
@@ -277,7 +277,7 @@ diff --git a/src/input/cursor.cpp b/src/input/cursor.cpp
      grab.lastX = m_cursor->x;
      grab.lastY = m_cursor->y;
      updateInteractiveCursor(grab.view);
-@@ -3138,13 +3167,18 @@
+@@ -3140,13 +3169,18 @@
        return;
      }
  
@@ -303,7 +303,7 @@ diff --git a/src/input/cursor.cpp b/src/input/cursor.cpp
      }
  
      Workspace* workspace = dropWorkspace(*m_server, *grab->view, output);
-@@ -3157,14 +3191,28 @@
+@@ -3159,14 +3193,28 @@
              .clipHintToUsable = true,
              .reserveScrollingViewportEdges = true,
              .endpointGapsOutsideColumns = false,
@@ -333,7 +333,7 @@ diff --git a/src/input/cursor.cpp b/src/input/cursor.cpp
    }
  
    void Cursor::clearDropZonePreview() {
-@@ -3284,11 +3332,20 @@
+@@ -3286,11 +3334,20 @@
      if (grab->physics) {
        view->endDragPhysics();
      }
@@ -1167,7 +1167,7 @@ diff --git a/src/layout/master.h b/src/layout/master.h
 diff --git a/src/layout/scrolling.cpp b/src/layout/scrolling.cpp
 --- a/src/layout/scrolling.cpp
 +++ b/src/layout/scrolling.cpp
-@@ -835,6 +835,29 @@
+@@ -881,6 +881,29 @@
      return true;
    }
  
@@ -1243,7 +1243,7 @@ diff --git a/src/scene/hint_rect.h b/src/scene/hint_rect.h
 diff --git a/src/server/server.cpp b/src/server/server.cpp
 --- a/src/server/server.cpp
 +++ b/src/server/server.cpp
-@@ -1718,6 +1718,8 @@
+@@ -1721,6 +1721,8 @@
    void Server::hideInsertHint() {
      if (m_insertHint != nullptr) {
        m_insertHint->hideImmediate();
@@ -1255,7 +1255,7 @@ diff --git a/src/server/server.cpp b/src/server/server.cpp
 diff --git a/src/server/server_events.cpp b/src/server/server_events.cpp
 --- a/src/server/server_events.cpp
 +++ b/src/server/server_events.cpp
-@@ -2787,7 +2787,7 @@
+@@ -2790,7 +2790,7 @@
      }
      m_effects.removeOutput(output);
      if (m_insertHint != nullptr && m_insertHint->output() == output) {
@@ -1267,7 +1267,7 @@ diff --git a/src/server/server_events.cpp b/src/server/server_events.cpp
 diff --git a/src/view/view.h b/src/view/view.h
 --- a/src/view/view.h
 +++ b/src/view/view.h
-@@ -476,6 +476,8 @@
+@@ -480,6 +480,8 @@
      void applyFullscreenLayout(bool animate = false);
      // Compositor-driven fullscreen toggle (keybind); client requests use handleRequestFullscreen.
      void toggleFullscreen();
@@ -1276,7 +1276,7 @@ diff --git a/src/view/view.h b/src/view/view.h
      void applyDeferredUnfullscreen();
      void setMaximizedToEdges(bool maximized, bool animate = true);
      void toggleMaximizedToEdges();
-@@ -782,6 +784,9 @@
+@@ -788,6 +790,9 @@
      // Cursor owns when a drag starts and ends; View owns the scene invariants
      // for the temporary global presentation and its resting presentation.
      void enterDragPresentation(bool preservePendingSize = false);
@@ -1330,7 +1330,7 @@ diff --git a/src/view/view_animation.cpp b/src/view/view_animation.cpp
    bool View::beginDragPhysics(double localX, double localY) {
      // Null while animations or physics are off, or when the program failed to compile: the window stays rigid.
      if (effectRegistry().deformationShader() == nullptr) {
-@@ -1424,13 +1436,18 @@
+@@ -1428,13 +1440,18 @@
  
    void View::applyPresentation(const wlr_box& target) {
      const bool committedSize = presentsCommittedSize();
@@ -2514,7 +2514,7 @@ new file mode 100755
 diff --git a/tests/unit/config_load.cpp b/tests/unit/config_load.cpp
 --- a/tests/unit/config_load.cpp
 +++ b/tests/unit/config_load.cpp
-@@ -1648,6 +1648,26 @@
+@@ -1652,6 +1652,26 @@
    CHECK(containsDiagnostic(store, "ignoring input.window_drag_toggle"));
  }
  

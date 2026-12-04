@@ -31,3 +31,6 @@ type = "fetch"
 
 [inputs.bootvine]
 url = "git+https://codeberg.org/wvhulle/bootvine"
+
+[inputs.luciole]
+url = "github:noctalia-dev/luciole/cachix"
