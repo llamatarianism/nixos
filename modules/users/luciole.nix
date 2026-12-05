@@ -4,8 +4,12 @@
     extraModules = [ inputs.luciole.hjemModules.default ];
     users.lune = {
       programs.luciole = {
-        settings.browser.view_mode = "grid";
         enable = true;
+        settings.browser = {
+          view_mode = "list";
+          corner_radius_scale = 0;
+          date_format = "friendly";
+        };
       };
       files.".config/luciole/colors.toml".source = (pkgs.formats.toml {}).generate "colors" {
         colors = {
