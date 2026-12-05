@@ -26,7 +26,7 @@ status="$(curl -sf "$api/status" | jq -r '.data.template.status')"
 
 if [[ "$status" != "unlocked" ]]; then
     
-    master_pass="$(fuzzel --dmenu --password='·' --prompt-only ' > ')" || exit 0
+    master_pass="$(fuzzel --dmenu --password='·' --prompt-only '  ')" || exit 0
     [[ -z "$master_pass" ]] && exit 0
 
     res="$(jq -nc --arg pw "$master_pass" '{password: $pw}' | \
@@ -47,7 +47,7 @@ mapfile -t entries < <(
     '
 )
 
-idx="$(printf '%s\n' "${entries[@]%%$'\t'*}" | fuzzel --dmenu --index --prompt ' > ' -w 80)" || exit 0
+idx="$(printf '%s\n' "${entries[@]%%$'\t'*}" | fuzzel --dmenu --index --prompt '  ' -w 80)" || exit 0
 item_id="${entries[$idx]#*$'\t'}"
 
 password="$(curl -sf "$api/object/password/$item_id" | jq -r '.data.data // empty')"

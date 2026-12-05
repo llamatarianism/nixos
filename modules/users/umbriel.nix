@@ -34,7 +34,7 @@
     window_rule = [
       {
         blur = true;
-        blur_optimized = false;
+        blur_optimized = true;
         blur_ignore_alpha = 0.01;
       }
       {
