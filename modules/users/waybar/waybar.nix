@@ -39,13 +39,14 @@
           "Steam" = " Steam";
           "Steam (.*)"  = " $1";
           "dev.noctalia.luciole (.*)" = " $1"; 
+          "(.*) (.*)" = "$2";
         };
       };
       tray = {
         spacing = 10;
       };
       clock = {
-        format = "{0:%e %b %H:%M %Z} ";
+        format = "{0:%H:%M %Z} ";
         format-alt = "{0:%d %b %Y} ";
         tooltip = false;
       };
@@ -81,7 +82,7 @@
         max-length = 100;
       };
       "custom/sep" = {
-        format = "|";
+        format = "/";
       };
       "custom/drawer" = {
         format = "";
