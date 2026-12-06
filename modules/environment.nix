@@ -28,6 +28,7 @@
     foot
     tree
     ripgrep
+    wob
   ];
 
   environment.variables = {

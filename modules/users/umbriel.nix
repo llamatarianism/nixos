@@ -154,6 +154,8 @@
       "Mod+P"         = "spawn bitwarden_server";
       "Mod+S"         = "spawn screenshot";
       "Mod+Shift+S"   = "spawn screenshot 1";
+      "Mod+Left"      = "spawn volume 1";
+      "Mod+Right"     = "spawn volume";
       "Mod+Tab"       = "spawn playerctl next";
       "Mod+Backspace" = "spawn playerctl previous";
       "Mod+Space"     = "spawn playerctl play-pause";

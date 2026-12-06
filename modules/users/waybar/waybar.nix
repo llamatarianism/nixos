@@ -18,6 +18,7 @@
       ];
       modules-right = [
         "custom/weather"
+        "custom/sep"
         "clock"
       ];
 
@@ -80,7 +81,7 @@
         max-length = 100;
       };
       "custom/sep" = {
-        format = " ";
+        format = "|";
       };
       "custom/drawer" = {
         format = "";
