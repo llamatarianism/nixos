@@ -27,8 +27,8 @@
     layout = {
       mode = "dwindle";
       gap = 20;
+      struts.bottom = 12;
       dwindle.new_toward_cursor = true;
-      drag_move_swap = true;
     };
 
     window_rule = [
@@ -36,14 +36,6 @@
         blur = true;
         blur_optimized = true;
         blur_ignore_alpha = 0.01;
-      }
-      {
-        match.is_focused = false;
-        opacity = 0.95;
-      }
-      {
-        match.is_focused = true;
-        opacity = 1.0;
       }
       {
         match.app_id = "steam";
@@ -81,7 +73,12 @@
       corner_radius = 0;
       border_width  = 0;
       drag_opacity  = 0.6;
-      shadow.enabled = false;
+      shadow = {
+        enabled = true;
+        softness = 0;
+        offset_x = 4;
+        offset_y = 4;
+      };
       blur = {
         enabled = true;
         optimized = false;
@@ -98,6 +95,10 @@
 
     animation = {
       enabled = false;
+      dim_unfocused = {
+        enabled = true;
+        dim = 0.1;
+      };
       beziers = {
         md3_standard = [ 0.2  0.0 0.0 1.0  ];
         md3_decel    = [ 0.05 0.7 0.1 1.0  ];

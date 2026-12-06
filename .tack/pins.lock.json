@@ -8,16 +8,16 @@
     "nsxiv": "github:nsxiv/nsxiv/054859b95ee195949143e70c1920c46bb2a8de3f",
     "nvf": "github:notashelf/nvf",
     "tidal-nvim": "github:grddavies/tidal.nvim",
-    "umbriel": "github:noctalia-dev/umbriel",
+    "umbriel": "github:noctalia-dev/umbriel/cachix",
     "xremap": "github:xremap/nix-flake"
   },
   "bootvine": {
     "type": "git",
     "url": "https://codeberg.org/wvhulle/bootvine",
     "ref": "HEAD",
-    "rev": "1859abddbea460686ce12e84581a3ef2116190fe",
-    "narHash": "sha256-pG3ZNAY7Ykp6zJqF9mZpTuLOSLmOqwjK5u0nFeFs4H8=",
-    "lastModified": 1796242872
+    "rev": "fad0e3b4000682fcade52b8f8b23a4239132dd66",
+    "narHash": "sha256-5Y4tOXoTQj06zaI53DGBhWMB4TIs6mLJv3ioFlLVtRA=",
+    "lastModified": 1796562450
   },
   "hjem": {
     "type": "github",
@@ -32,9 +32,9 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "luciole",
-    "rev": "be890a1fcc136f55942b5d1858969f525a1ad00d",
-    "narHash": "sha256-FMj2asLRYZrfiwIvfs8rzbzq3gYwVNJGXQOADwxMkMk=",
-    "lastModified": 1796393438,
+    "rev": "816e6c0e5998f6989dc5ab16f7e43efc22a4ce0e",
+    "narHash": "sha256-VXW5IxwL8vK748VCqZnlLzfVN6/McdZfIsAzXqrbIMU=",
+    "lastModified": 1796568489,
     "public": true
   },
   "microfetch": {
@@ -96,32 +96,18 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "umbriel",
-    "rev": "298228bc332bb4cb38cb18b66b9ed15b9ee42195",
-    "narHash": "sha256-s6xrghO5QdhXWoAi71TNTSm/0J/fIhvBqXUIkd8B3E0=",
-    "lastModified": 1796397622,
-    "patched": {
-      "path": "/nix/store/91lgryc1ywrdir01h20gjn4vrif45wx0-source",
-      "narHash": "sha256-6WzHxY7PzTd4m9OyrEdas7BHRqpQM3DbI23GesBXjSs=",
-      "lastModified": 1796397622,
-      "patches": [
-        {
-          "source": "https://github.com/noctalia-dev/umbriel/pull/955.patch",
-          "url": "https://github.com/noctalia-dev/umbriel/pull/955.patch",
-          "file": "patches/umbriel/pr-955.patch",
-          "sha256": "23943b89b6d43dbb29920015faabcb7c4bcd02f5aab5cc5c2f07c3f507109c78",
-          "head": "1b4aa9ca60796ee6e0a55e166c445fdfb5b06f2d"
-        }
-      ],
-      "diff": "7b5ab30e104cde4a230fd74b02570622dd2fff69a812d4644c289f3a39e68262"
-    }
+    "rev": "22f1a026a7482a1aa040223d7264c63811e50ed0",
+    "narHash": "sha256-ActDE+jBHtQEWCjH1sG8DeDaZTmxKS9dveAZXGxS0Gs=",
+    "lastModified": 1796574040,
+    "public": true
   },
   "xremap": {
     "type": "github",
     "owner": "xremap",
     "repo": "nix-flake",
-    "rev": "0c48328034c0a6527a0e385555629b65c7db7a8b",
-    "narHash": "sha256-7nqo6Y3hc9J38O/7xzOTq+vnZnoVKVMf16TyDBq72wE=",
-    "lastModified": 1794244210,
+    "rev": "d62ab7b014e793b9d9a628fd6526c6bd023cb044",
+    "narHash": "sha256-qkMYEVhgHMBX1Dp/spn7uSA+Vw7o9nvl6LUe2FmomD8=",
+    "lastModified": 1796470725,
     "public": true
   }
 }

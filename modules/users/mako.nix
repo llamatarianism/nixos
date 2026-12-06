@@ -5,8 +5,9 @@
     value = {
       background-color = "#fbf1c7ff";
       text-color = "#282828ff";
-      border-size = "0";
-      border-radius = "12";
+      border-color = "#7c6f64";
+      border-size = "1";
+      border-radius = "0";
       font = "monospace 12";
       margin = "10";
       padding = "10";

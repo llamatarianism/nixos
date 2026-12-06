@@ -37,18 +37,21 @@
 }
 
 window#waybar {
-    background-color: @bg;
+    background-color: transparent;
     color: @fg2;
     transition-property: background-color;
     transition-duration: .5s;
-    border-top: 1px solid @fg4;
+}
+
+#waybar > box {
+    background-color: @bg;
 }
 
 window#waybar.hidden {
     opacity: 0.2;
 }
 
-/*
+    /*
 window#waybar.empty {
     background-color: transparent;
 }
@@ -56,15 +59,6 @@ window#waybar.solo {
     background-color: #FFFFFF;
 }
 */
-
-window#waybar.termite {
-    background-color: #3F3F3F;
-}
-
-window#waybar.chromium {
-    background-color: #000000;
-    border: none;
-}
 
 button {
     /* Use box-shadow instead of border so the text isn't offset */
@@ -119,6 +113,7 @@ button:hover {
 #pulseaudio,
 #wireplumber,
 #custom-media,
+#custom-weather,
 #tray,
 #mode,
 #idle_inhibitor,
@@ -128,6 +123,12 @@ button:hover {
     padding: 4px;
     color: @fg2;
 }
+
+/*
+#custom-sep {
+     color: @bg4;
+}
+*/
 
 #window,
 #workspaces {

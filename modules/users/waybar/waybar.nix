@@ -17,12 +17,7 @@
         "mpris"
       ];
       modules-right = [
-        "group/tray"
         "custom/weather"
-        "pulseaudio"
-        "custom/sep"
-        "memory"
-        "custom/sep"
         "clock"
       ];
 
@@ -49,7 +44,7 @@
         spacing = 10;
       };
       clock = {
-        format = "{0:%H:%M %Z} ";
+        format = "{0:%e %b %H:%M %Z} ";
         format-alt = "{0:%d %b %Y} ";
         tooltip = false;
       };
@@ -64,11 +59,11 @@
         interval = 1;
       };
       pulseaudio = {
-        format = "{icon} {volume}%";
-        format-muted = " X%";
+        format = "vol: {icon}";
+        format-muted = "vol: [----------]";
         tooltip-format = "Volume: {volume}%";
         format-icons = {
-          default = [ "" "" "" "" ];
+          default = [ "[#.........]" "[##........]" "[###.......]" "[####......]" "[#####.....]" "[######....]" "[#######...]" "[########..]" "[#########.]" "[##########]" ];
         };
         on-click = "pavucontrol";
         on-click-right = "pactl set-sink-mute 0 toggle";
@@ -85,10 +80,10 @@
         max-length = 100;
       };
       "custom/sep" = {
-        format = "/";
+        format = " ";
       };
       "custom/drawer" = {
-        format = "";
+        format = "";
       };
       "group/tray" = {
         orientation = "horizontal";

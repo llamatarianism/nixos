@@ -44,6 +44,7 @@
     nwg-look
     swaylock
     microfetch
+    fastfetch
     lavat
     cowsay
     cbonsai
