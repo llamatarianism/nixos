@@ -16,7 +16,7 @@
     profiles.user.databases = [
       {
         settings."org/gnome/desktop/interface" = {
-          font-name = "IntoneMono Nerd Font 12";
+          font-name = "Cantarell 12";
         };
       }
     ];

@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 let
-  bg = "282828";
-  fg = "FBF1C7";
+  bg = "1A1B26";
+  fg = "C0CAF5";
 in
 {
   services.udev.extraRules = ''

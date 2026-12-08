@@ -29,6 +29,9 @@
     tree
     ripgrep
     wob
+    glib
+    gsettings-desktop-schemas
+    pulseaudio
   ];
 
   environment.variables = {
