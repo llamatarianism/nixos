@@ -1,24 +1,25 @@
-@define-color bg_h #f9f5d7;
-@define-color bg   #fbf1c7;
-@define-color bg_s #f2e5bc;
-@define-color bg1  #ebdbb2;
-@define-color bg2  #d5c4a1;
-@define-color bg3  #bdae93;
-@define-color bg4  #a89984;
+@define-color li_h #f9f5d7;
+@define-color li   #fbf1c7;
+@define-color li_s #f4e8be;
+@define-color li1  #e5d5ad;
+@define-color li2  #ddccab;
+@define-color li3  #bdae93;
+@define-color li4  #a89984;
 
-@define-color fg  #282828;
-@define-color fg1 #3c3836;
-@define-color fg2 #504945;
-@define-color fg3 #665c54;
-@define-color fg4 #7c6f64;
+@define-color dr  #282828;
+@define-color dr1 #3c3836;
+@define-color dr2 #504945;
+@define-color dr3 #665c54;
+@define-color dr4 #7c6f64;
+@define-color drm #514036;
 
-@define-color red    #F2594B;
-@define-color green  #B0B846;
-@define-color yellow #E9B143;
-@define-color blue   #80AA9E;
-@define-color purple #D3869B;
-@define-color aqua   #406E52;
-@define-color orange #F28534;
+@define-color red    #AF2528;
+@define-color green  #72761E;
+@define-color yellow #B4730E;
+@define-color blue   #266B79;
+@define-color purple #924F79;
+@define-color aqua   #477A5B;
+@define-color orange #B94C07;
 @define-color gray   #928374;
 
 * {
@@ -28,13 +29,19 @@
 
 window#waybar {
     background-color: transparent;
-    color: @fg2;
+    color: @drm;
     transition-property: background-color;
     transition-duration: .5s;
 }
 
 #waybar > box {
-    background-color: @bg;
+    background-color: @li;
+    margin: 0px 400px 8px 400px;
+    box-shadow: 4px 4px #0000007F; /* same as umbriel shadows */
+    border-top: 2px solid @li2;
+    border-left: 2px solid @li2;
+    border-right: 2px solid @drm;
+    border-bottom: 2px solid @drm;
 }
 
 window#waybar.hidden {
@@ -50,13 +57,14 @@ button:hover {
     background: inherit;
 }
 
-#pulseaudio:hover {
+#workspaces {
+    background-color: @li;
 }
 
 #workspaces button {
     padding: 0 5px;
     background-color: transparent;
-    color: @fg;
+    color: @drm;
 }
 
 #workspaces button:hover {
@@ -66,13 +74,19 @@ button:hover {
 
 #workspaces button.focused, #workspaces button.active {
     background-color: @aqua;
-    color: @bg;
+    box-shadow: inset 2px 2px rgba(255, 255, 255, 0.3), inset -2px -2px rgba(0, 0, 0, 0.3);
+    color: @li;
 }
 
 #workspaces button.urgent {
-    color: @bg;
     background-color: @red;
+    color: @li;
 }
+
+#mpris.paused {
+    color: @dr4;
+}
+
 
 #clock,
 #battery,
@@ -89,14 +103,8 @@ button:hover {
 #tray,
 #mode,
 #idle_inhibitor,
-#scratchpad,
-#power-profiles-daemon,
+#window,
+#mpris,
 #mpd {
-    padding: 4px;
-    color: @fg2;
-}
-
-#window
-{
-    margin: 0 4px;
+    padding: 0 12px;
 }

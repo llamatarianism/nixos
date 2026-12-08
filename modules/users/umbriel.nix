@@ -27,7 +27,7 @@
     layout = {
       mode = "dwindle";
       gap = 20;
-      struts.bottom = 12;
+      struts.bottom = -8;
       dwindle.new_toward_cursor = true;
     };
 

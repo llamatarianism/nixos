@@ -7,7 +7,7 @@
       on_sigusr1 = "reload";
       layer = "top"; 
       position = "bottom";
-      height = 30; 
+      height = 36; 
       spacing = 4;
       modules-left = [
         "umbriel/workspaces"
@@ -28,9 +28,10 @@
       };
       "umbriel/window" = {
         format = "{app_id} {title}";
-        max-length = 70;
+        max-length = 40;
         rewrite = {
           "firefox (.*) — Mozilla Firefox" = "󰈹 $1";
+          "firefox - Mozilla Firefox" = "󰈹";
           "discord (.*) - Discord" = " $1";
           "gimp (.*) – GIMP" = " $1";
           "footclient rmpc.*" = "󰎆 rmpc";
@@ -39,7 +40,6 @@
           "Steam" = " Steam";
           "Steam (.*)"  = " $1";
           "dev.noctalia.luciole (.*)" = " $1"; 
-          "(.*) (.*)" = "$2";
         };
       };
       tray = {

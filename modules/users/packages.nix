@@ -65,5 +65,6 @@
     nicotine-plus
     audacity
     yazi
+    dwt1-shell-color-scripts
   ];
 }
