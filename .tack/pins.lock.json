@@ -15,26 +15,26 @@
     "type": "git",
     "url": "https://codeberg.org/wvhulle/bootvine",
     "ref": "HEAD",
-    "rev": "fad0e3b4000682fcade52b8f8b23a4239132dd66",
-    "narHash": "sha256-5Y4tOXoTQj06zaI53DGBhWMB4TIs6mLJv3ioFlLVtRA=",
-    "lastModified": 1796562450
+    "rev": "c3011df9d1df0a1fb9c4bb75a8c009e9d09f533b",
+    "narHash": "sha256-6cezNaNv+jHJj/Q0uNv/As1L85IhLQhxT/D2KPud8Hw=",
+    "lastModified": 1796583441
   },
   "hjem": {
     "type": "github",
     "owner": "feel-co",
     "repo": "hjem",
-    "rev": "ac916fbd74489f393eace13ad36e46c780cee273",
-    "narHash": "sha256-3baDGAqh9WHnXmWUvf/lAuwhY0+yIeNYvGhOcfUg7cw=",
-    "lastModified": 1796127263,
+    "rev": "1b32026163d76a9a4c7825aaf0f1a350babb21d3",
+    "narHash": "sha256-Mg1C5oy6BBuDm9rPtVSLp0MtwaAvqhRV6kK5SMXQ1MU=",
+    "lastModified": 1796609731,
     "public": true
   },
   "luciole": {
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "luciole",
-    "rev": "816e6c0e5998f6989dc5ab16f7e43efc22a4ce0e",
-    "narHash": "sha256-VXW5IxwL8vK748VCqZnlLzfVN6/McdZfIsAzXqrbIMU=",
-    "lastModified": 1796568489,
+    "rev": "9af3520632a175e490db8c12ebf1ec8e30d5ced4",
+    "narHash": "sha256-H0DALPoz6L4poHiaal5Za0KfWXjPW/si3GZyvLy20sQ=",
+    "lastModified": 1796748539,
     "public": true
   },
   "microfetch": {
@@ -96,9 +96,9 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "umbriel",
-    "rev": "22f1a026a7482a1aa040223d7264c63811e50ed0",
-    "narHash": "sha256-ActDE+jBHtQEWCjH1sG8DeDaZTmxKS9dveAZXGxS0Gs=",
-    "lastModified": 1796574040,
+    "rev": "391da163701401aecde16d0af65610069dd90aa4",
+    "narHash": "sha256-UcU3U1VkM0hIL5pSGejMZjkITdjlHYuip58HEnDlCB8=",
+    "lastModified": 1796745326,
     "public": true
   },
   "xremap": {

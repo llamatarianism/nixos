@@ -19,6 +19,7 @@
     fzf
     (pkgs.python3.withPackages (python-pkgs: with python-pkgs; [
       requests
+      ephem
     ]))
     gpu-screen-recorder
     killall

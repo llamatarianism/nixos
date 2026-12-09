@@ -42,61 +42,23 @@
           "dev.noctalia.luciole (.*)" = " $1"; 
         };
       };
-      tray = {
-        spacing = 10;
-      };
       clock = {
         format = "{0:%H:%M %Z} ";
         format-alt = "{0:%d %b %Y} ";
         tooltip = false;
       };
-      "clock#date" = {
-        format = "{0:%d %b %Y}";
-      };
-      memory = {
-        format = " {used:0.1f}G";
-      };
-      cpu = {
-        format = " {usage:2}%";
-        interval = 1;
-      };
-      pulseaudio = {
-        format = "vol: {icon}";
-        format-muted = "vol: [----------]";
-        tooltip-format = "Volume: {volume}%";
-        format-icons = {
-          default = [ "[#.........]" "[##........]" "[###.......]" "[####......]" "[#####.....]" "[######....]" "[#######...]" "[########..]" "[#########.]" "[##########]" ];
-        };
-        on-click = "pavucontrol";
-        on-click-right = "pactl set-sink-mute 0 toggle";
-        scroll-step = 2;
-      };
       "custom/weather" = {
         format = "{text}";
         exec = "weather";
-        interval = 120;
+        interval = 1200;
       };
       mpris = {
         format = " {dynamic}";
         dynamic-order = ["artist" "title"];
-        max-length = 100;
+        max-length = 70;
       };
       "custom/sep" = {
-        format = "/";
-      };
-      "custom/drawer" = {
-        format = "";
-      };
-      "group/tray" = {
-        orientation = "horizontal";
-        modules = [
-          "custom/drawer"
-          "tray"
-        ];
-        drawer = {
-          click-to-reveal = true;
-          transition-duration = 100;
-        };
+        format = "|";
       };
     };
   };
