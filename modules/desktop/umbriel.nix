@@ -1,5 +1,8 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 {
+  imports = [ inputs.umbriel.nixosModules.default ];
+  programs.umbriel.enable = true;
+
   hjem.users.lune.files.".config/umbriel/config.toml".source = (pkgs.formats.toml {}).generate "foo" {
     general.autostart = [
       "waybar"
