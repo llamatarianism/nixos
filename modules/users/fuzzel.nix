@@ -1,4 +1,7 @@
-{ lib, ... }:
+{ lib, config, ... }:
+let
+  c = config.colors;
+in
 {
   hjem.users.lune.files.".config/fuzzel/fuzzel.ini" = {
     generator = lib.generators.toINI {};
@@ -9,16 +12,16 @@
         icon-theme = "MoreWaita";
       };
       colors = {
-        background = "fbf1c7ff";
-        text = "504945ff";
-        border = "7c6f64ff";
-        input = "504945ff";
-        prompt = "504945ff";
-        message = "cc2412ff";
-        selection = "ebdbb2ff";
-        selection-text = "504945ff";
-        selection-match = "d65d0eff";
-        match = "d65d0eff";
+        background = "${c.white}ff"; 
+        text = "${c.brown}ff";
+        border = "${c.grey}ff";
+        input = "${c.brown}ff";
+        prompt = "${c.brown}ff";
+        message = "${c.red_l}ff";
+        selection = "${c.fg}ff";
+        selection-text = "${c.brown}ff";
+        selection-match = "${c.orange_l}ff";
+        match = "${c.orange_l}ff"; 
       };
       border = {
         radius = 0;
