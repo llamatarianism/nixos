@@ -1,4 +1,7 @@
-{ lib, ... }:
+{ lib, config, ... }:
+let
+  c = config.colors;
+in
 {
   hjem.users.lune.files.".config/foot/foot.ini" = {
     generator = lib.generators.toINI {};
@@ -8,32 +11,31 @@
       };
 
       colors-dark = {
-        blur = "yes";
-        background = "1d2021"; # dark hard
-        foreground = "fbf1c7";
+        background = c.bg;
+        foreground = c.fg;
 
-        regular0 = "1d2021"; # black
-        regular1 = "cc241d"; # red
-        regular2 = "98971a"; # green
-        regular3 = "d79921"; # yellow
-        regular4 = "458588"; # blue
-        regular5 = "b16286"; # magenta
-        regular6 = "689d6a"; # cyan
-        regular7 = "a89984"; # white
+        regular0 = c.bg; # black
+        regular1 = c.red; # red
+        regular2 = c.green; # green
+        regular3 = c.yellow; # yellow
+        regular4 = c.blue; # blue
+        regular5 = c.purple; # magenta
+        regular6 = c.aqua; # cyan
+        regular7 = c.fg; # white
 
-        bright0 = "928374"; # bright black
-        bright1 = "fb4934"; # bright red
-        bright2 = "b8bb26"; # bright green
-        bright3 = "fabd2f"; # bright yellow
-        bright4 = "83a598"; # bright blue
-        bright5 = "d3869b"; # bright magenta
-        bright6 = "8ec07c"; # bright cyan
-        bright7 = "fbf1c7"; # bright white
+        bright0 = c.grey; # bright black 
+        bright1 = c.red_h; # bright red
+        bright2 = c.green_h; # bright green
+        bright3 = c.yellow_h; # bright yellow
+        bright4 = c.blue_h; # bright blue
+        bright5 = c.purple_h; # bright magenta
+        bright6 = c.aqua_h; # bright cyan
+        bright7 = c.white; # bright white
 
-        selection-background = "504945";
-        selection-foreground = "ebdbb2";
+        selection-background = c.grey;
+        selection-foreground = c.fg;
 
-        urls = "83a598";
+        urls = c.blue; 
       };
     };
   };

@@ -8,7 +8,7 @@
       set -l stat
       
       if test $last_status -ne 0
-      	set stat (set_color brred)" $last_status  "(set_color --reset)
+      	set stat (set_color red)" $last_status  "(set_color --reset)
       else
       	set stat " " 
       end
