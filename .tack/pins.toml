@@ -20,6 +20,7 @@ type = "fetch"
 
 [inputs.umbriel]
 url = "github:noctalia-dev/umbriel/cachix"
+exclude_follow = ["nixpkgs"]
 
 [inputs.xremap]
 url = "github:xremap/nix-flake"
@@ -33,3 +34,4 @@ url = "git+https://codeberg.org/wvhulle/bootvine"
 
 [inputs.luciole]
 url = "github:noctalia-dev/luciole/cachix"
+exclude_follow = ["nixpkgs"]

@@ -36,7 +36,8 @@
           "gimp (.*) – GIMP" = " $1";
           "footclient rmpc.*" = "󰎆 rmpc";
           "footclient (n?vim|vi) (.*)" = " $2";
-          "footclient (?!(n?vim|vi|rmpc)\\b)(.*)" = " $2";
+          "footclient Yazi: (.*)" = " $1"; 
+          "footclient (?!(n?vim|vi|rmpc)\\b|Yazi: )(.*)" = " $2";
           "Steam" = " Steam";
           "Steam (.*)"  = " $1";
           "dev.noctalia.luciole (.*)" = " $1"; 
@@ -51,7 +52,7 @@
         format = "{text}";
         format-alt = "MOON: <span rise='-1000'>{alt}</span>";
         exec = "$HOME/.config/nixos/modules/users/scripts/weather_phase.py";
-        interval = 1200;
+        interval = 7200;
         return-type = "json"; 
       };
       mpris = {
@@ -61,6 +62,7 @@
       };
       "custom/sep" = {
         format = "|";
+        tooltip = false;
       };
     };
   };
