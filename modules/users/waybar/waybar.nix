@@ -49,8 +49,10 @@
       };
       "custom/weather" = {
         format = "{text}";
-        exec = "weather";
+        format-alt = "MOON: <span rise='-1000'>{alt}</span>";
+        exec = "$HOME/.config/nixos/modules/users/scripts/weather_phase.py";
         interval = 1200;
+        return-type = "json"; 
       };
       mpris = {
         format = " {dynamic}";
