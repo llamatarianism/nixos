@@ -161,12 +161,12 @@
     components: {
         "volume": Pane(Property(
             content: [
-                  (kind: Property(Widget(Volume)), style: (fg: "light_yellow")),
+                  (kind: Property(Widget(Volume)), style: (fg: "yellow")),
             ], align: Right
         )),
         "elapsed": Pane(Property(
             content: [
-                (kind: Property(Status(StateV2( ))), style: (fg: "light_red")),
+                (kind: Property(Status(StateV2( ))), style: (fg: "red")),
                 (kind: Text(" ")),
                 (kind: Property(Status(Elapsed))), 
                 (kind: Text(" / ")), 
@@ -176,10 +176,10 @@
         )),
         "album_and_title": Pane(Property(
             content: [
-                (kind: Property(Song(Artist)), style: (fg: "light_green"), default: (kind: Text("Unknown"))),
+                (kind: Property(Song(Artist)), style: (fg: "green"), default: (kind: Text("Unknown"))),
                 (kind: Text(" - ")),
-                (kind: Property(Song(Title)), style: (fg: "light_green"),
-                    default: (kind: Text("No Song"), style: (fg: "light_green"))),
+                (kind: Property(Song(Title)), style: (fg: "green"),
+                    default: (kind: Text("No Song"), style: (fg: "green"))),
             ], align: Center, scroll_speed: 1, 
         )),
         "states": Split(

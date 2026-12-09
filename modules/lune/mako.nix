@@ -1,11 +1,14 @@
-{ lib, ... }:
+{ lib, config, ... }:
+let
+  c = config.colors;
+in
 {
   hjem.users.lune.files.".config/mako/config" = {
     generator = lib.generators.toKeyValue { };
     value = {
-      background-color = "#fbf1c7ff";
-      text-color = "#282828ff";
-      border-color = "#7c6f64";
+      background-color = "#${c.white}ff";
+      text-color = "#${c.bg_h}ff";
+      border-color = "#${c.grey}";
       border-size = "1";
       border-radius = "0";
       font = "monospace 12";

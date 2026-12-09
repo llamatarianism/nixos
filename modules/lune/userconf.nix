@@ -1,5 +1,12 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 {
+  users.users."lune" = {
+    isNormalUser = true;
+    description = "lune";
+    extraGroups = [ "networkmanager" "wheel" "input" ];
+    shell = pkgs.fish;
+  };
+  
   users.users.lune.packages = with pkgs; [
     (pkgs.discord.override {
       unwrappedDiscord = pkgs.discord.unwrappedDiscord.overrideAttrs (old: {
@@ -19,14 +26,11 @@
     })
     firefox
     protonmail-desktop
-    ollama
     gimp
     adw-gtk3
     gruvbox-gtk-theme
     adwaita-icon-theme
     morewaita-icon-theme
-    bibata-cursors
-    hackneyed
     bitwarden-cli
     bitwarden-desktop
     bat
@@ -67,5 +71,6 @@
     yazi
     dwt1-shell-color-scripts
     pastel
+    eza
   ];
 }

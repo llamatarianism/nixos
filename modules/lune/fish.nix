@@ -1,6 +1,25 @@
+{ config, ... }:
+let
+  c = config.colors;
+in
 {
   hjem.users.lune.files.".config/fish/config.fish".text = ''
     set -U fish_greeting ""
+    set -g fish_color_normal normal
+    set -g fish_color_command green 
+    set -g fish_color_quote cyan 
+    set -g fish_color_redirection yellow
+    set -g fish_color_end yellow
+    set -g fish_color_error red
+    set -g fish_color_param normal
+    set -g fish_color_valid_path blue
+    set -g fish_color_comment ${c.grey}
+    set -g fish_color_option magenta
+    set -g fish_color_selection --background=${c.grey}
+    set -g fish_color_operator yellow
+    set -g fish_color_escape brblue
+    set -g fish_color_autosuggestion ${c.grey} 
+
     set -gx NH_FLAKE     "$HOME/.config/nixos"
       
     function fish_prompt
