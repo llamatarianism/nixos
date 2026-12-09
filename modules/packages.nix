@@ -1,13 +1,38 @@
 { pkgs, ... }:
 {
-  users.users."lune" = {
-    isNormalUser = true;
-    description = "lune";
-    extraGroups = [ "networkmanager" "wheel" "input" ];
-    shell = pkgs.fish;
-  };
-  
-  users.users.lune.packages = with pkgs; [
+  environment.systemPackages = with pkgs; [
+    libva-utils
+    vim
+    wget
+    git
+    stow
+    fish
+    zip
+    unzip
+    nix-search-cli
+    pavucontrol
+    playerctl
+  	ffmpeg
+  	imagemagick
+  	nh
+  	tree-sitter
+    fzf
+    (pkgs.python3.withPackages (python-pkgs: with python-pkgs; [
+      requests
+      ephem
+    ]))
+    gpu-screen-recorder
+    killall
+    gnome-keyring
+    jq
+    vlc
+    foot
+    tree
+    ripgrep
+    wob
+    glib
+    gsettings-desktop-schemas
+    pulseaudio
     (pkgs.discord.override {
       unwrappedDiscord = pkgs.discord.unwrappedDiscord.overrideAttrs (old: {
         nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.jq ];
@@ -62,6 +87,8 @@
     btop
     ghc
     cabal-install
+    tidal-cycles-full
+    pipewire.jack
     khal
     rmpc
     mpd-mpris

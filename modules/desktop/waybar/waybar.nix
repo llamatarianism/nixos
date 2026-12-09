@@ -51,7 +51,7 @@
       "custom/weather" = {
         format = "{text}";
         format-alt = "MOON: <span rise='-1000'>{alt}</span>";
-        exec = "$HOME/.config/nixos/modules/users/scripts/weather_phase.py";
+        exec = "$HOME/.config/nixos/modules/desktop/scripts/weather_phase.py";
         interval = 7200;
         return-type = "json"; 
       };
