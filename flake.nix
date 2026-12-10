@@ -8,12 +8,7 @@
   {
     nixosConfigurations.nixos = lib.nixosSystem {
       specialArgs = { inherit inputs; };
-      modules = [
-        inputs.bootvine.nixosModules.default
-        inputs.hjem.nixosModules.default
-        inputs.nvf.nixosModules.default
-	    ]
-      ++ importTree ./modules;
+      modules = [ inputs.hjem.nixosModules.default ] ++ importTree ./modules;
     };
   };
 }

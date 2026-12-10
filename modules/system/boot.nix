@@ -1,4 +1,6 @@
+{ inputs, ...}:
 {
+  imports = [ inputs.bootvine.nixosModules.default ];
   boot = {
     loader.systemd-boot.enable = true;
     loader.systemd-boot.consoleMode = "max";
