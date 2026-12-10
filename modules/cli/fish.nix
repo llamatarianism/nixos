@@ -20,8 +20,6 @@ in
     set -g fish_color_escape brblue
     set -g fish_color_autosuggestion ${c.grey} 
 
-    set -gx NH_FLAKE     "$HOME/.config/nixos"
-      
     function fish_prompt
       set -l last_status $status
       set -l stat
@@ -47,9 +45,5 @@ in
       end
       command rm -f -- "$tmp"
     end
-
-    alias ll="ls -la"
-    alias search="nix-search"
-    alias cal="khal calendar"
   '';
 }

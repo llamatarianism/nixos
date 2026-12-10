@@ -7,5 +7,14 @@
     EDITOR = "nvim";
     VISUAL = "nvim";
     TERM = "foot";
+    NH_FLAKE = "$HOME/.config/nixos";
+  };
+
+  environment.shellAliases = {
+    ls = "eza";
+    l = "eza -l";
+    la = "eza -la";
+    search = "nix-search";
+    cal = "khal calendar";
   };
 }

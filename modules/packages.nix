@@ -98,7 +98,6 @@
     yazi
     dwt1-shell-color-scripts
     pastel
-    eza
   ];
 
   programs.tack.enable = true;
