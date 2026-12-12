@@ -98,6 +98,7 @@
     yazi
     dwt1-shell-color-scripts
     pastel
+    factor-lang
   ];
 
   programs.tack.enable = true;
