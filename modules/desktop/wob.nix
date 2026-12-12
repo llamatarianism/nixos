@@ -1,12 +1,15 @@
-{ lib, ... }:
+{ lib, config, ... }:
+let
+  c = config.colors;
+in
 {
   hjem.users.lune.files.".config/wob/wob.ini" = {
     generator = lib.generators.toINIWithGlobalSection {};
     value = {
       globalSection = {
-        background_color = "282828";
-        bar_color = "fbf1c7";
-        border_color = "fbf1c7";
+        background_color = c.bg;
+        bar_color = c.white;
+        border_color = c.white;
         anchor = "top center";
         margin = 12;
       };
