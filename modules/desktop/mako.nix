@@ -17,6 +17,7 @@ in
       max-icon-size = "32";
       default-timeout = "5000";
       height = "200";
+      width = "400";
     };
   };
 }

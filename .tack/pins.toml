@@ -1,5 +1,8 @@
 [all_follow]
 nixpkgs = "nixpkgs"
+# auto-dedup (no top-level pin needed):
+crane       = "crane"
+flake-parts = "flake-parts"
 
 [inputs.nixpkgs]
 url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"

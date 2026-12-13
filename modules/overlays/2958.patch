@@ -1,0 +1,221 @@
+From e514d752f2ecf265458665363e8e3b8f9fa66fee Mon Sep 17 00:00:00 2001
+From: Kurt Schwenk <kurt.schwenk@gmx.de>
+Date: Sun, 6 Dec 2026 17:22:30 +0100
+Subject: [PATCH] Bugfix: Segmentation fold icon loading.
+
+Issue:
+  - Program aborts with segmentation fault directly on startup
+  - Command: <build>/bin/Debug/azahar
+  - Build config:
+    - OpenSuseTumbleweed, gcc 16.2.1
+    - build type: debug & release
+  - Error message:
+     malloc(): unsorted double linked list corrupted
+     Segmentation fault (core dumped) ./azahar
+
+Problem:
+  Analysis with address sanitizer revealed that
+  a use after free occured when loading icon objectes.
+  Icons are loaded with the function QIcon::fromTheme
+  which is not thread safe regarding to the documentation.
+  Unforntunatley icons are loaded from an asynchronous
+  working thread. Sanitizer report is attached below.
+
+Solution:
+  Moved loading of the icons to the main display thread.
+  Icons object data is provided to the asychronous called functions
+  by arguments.
+
+Note: Sanitizer report
+  Build type: debug/address sanitizer enabled
+  ==23127==ERROR: AddressSanitizer: heap-use-after-free on address 0x7b4a0751b820 at pc 0x7f0a0d329d54 bp 0x7b09f96e4f
+  a0 sp 0x7b09f96e4760
+  READ of size 30 at 0x7b4a0751b820 thread T8 (Thread (pooled))
+      #0 0x7f0a0d329d53 in memcpy (/lib64/libasan.so.8+0x129d53) (BuildId: 17e4b34cfae44f4fa54b7ece3758d5cff30e912f)
+      #1 0x7f0a0b7c73e7 in QIconLoader::findIconHelper(QString const&, QString const&, QList<QString>&, QIconLoader::D
+  ashRule) const (/lib64/libQt6Gui.so.6+0x1c73e7) (BuildId: 679bafb4473d2f5c089d202bb5dcf3fb64e70d1e)
+      #2 0x7f0a0b7c8887 in QIconLoader::findIconHelper(QString const&, QString const&, QList<QString>&, QIconLoader::D
+  ashRule) const (/lib64/libQt6Gui.so.6+0x1c8887) (BuildId: 679bafb4473d2f5c089d202bb5dcf3fb64e70d1e)
+      #3 0x7f0a0b7c8887 in QIconLoader::findIconHelper(QString const&, QString const&, QList<QString>&, QIconLoader::D
+  ashRule) const (/lib64/libQt6Gui.so.6+0x1c8887) (BuildId: 679bafb4473d2f5c089d202bb5dcf3fb64e70d1e)
+      #4 0x7f0a0b7c9524 in QIconLoader::loadIcon(QString const&) const (/lib64/libQt6Gui.so.6+0x1c9524) (BuildId: 679b
+  afb4473d2f5c089d202bb5dcf3fb64e70d1e)
+      #5 0x7f0a0b7ca016 in QIconLoader::iconEngine(QString const&) const (/lib64/libQt6Gui.so.6+0x1ca016) (BuildId: 67
+  9bafb4473d2f5c089d202bb5dcf3fb64e70d1e)
+      #6 0x7f0a0b7caa41  (/lib64/libQt6Gui.so.6+0x1caa41) (BuildId: 679bafb4473d2f5c089d202bb5dcf3fb64e70d1e)
+      #7 0x7f0a0b7c0769  (/lib64/libQt6Gui.so.6+0x1c0769) (BuildId: 679bafb4473d2f5c089d202bb5dcf3fb64e70d1e)
+      #8 0x7f0a0b7b9ca2 in QIcon::pixmap(QSize const&, double, QIcon::Mode, QIcon::State) const (/lib64/libQt6Gui.so.6
+  +0x1b9ca2) (BuildId: 679bafb4473d2f5c089d202bb5dcf3fb64e70d1e)
+      #9 0x7f0a0b7b9daf in QIcon::pixmap(QSize const&, QIcon::Mode, QIcon::State) const (/lib64/libQt6Gui.so.6+0x1b9da
+  f) (BuildId: 679bafb4473d2f5c089d202bb5dcf3fb64e70d1e)
+      #10 0x000000a254c6 in QIcon::pixmap(int, QIcon::Mode, QIcon::State) const /usr/include/qt6/QtGui/qicon.h:210
+      #11 0x000000a93629 in GameListDir::GameListDir(UISettings::GameDir&, GameListItemType) /home/****/Repository/
+  azahar/src/./citra_qt/game_list_p.h:418
+      #12 0x000000a9717c in GameListWorker::run() /home/****/Repository/azahar/src/citra_qt/game_list_worker.cpp:15
+  1
+      #13 0x7f0a0b11e51c  (/lib64/libQt6Core.so.6+0x31e51c) (BuildId: 9eeef2ed130cdeaeb923fd9277c943d6f98e5301)
+      #14 0x7f0a0b1cc30c  (/lib64/libQt6Core.so.6+0x3cc30c) (BuildId: 9eeef2ed130cdeaeb923fd9277c943d6f98e5301)
+      #15 0x7f0a0d268296  (/lib64/libasan.so.8+0x68296) (BuildId: 17e4b34cfae44f4fa54b7ece3758d5cff30e912f)
+      #16 0x7f0a0a69e8ad in start_thread (/lib64/libc.so.6+0x9e8ad) (BuildId: 828da6fd21805554350815e305f488bb3a9c43ae
+  )
+      #17 0x7f0a0a72826b in __clone3 (/lib64/libc.so.6+0x12826b) (BuildId: 828da6fd21805554350815e305f488bb3a9c43ae)
+
+  0x7b4a0751b820 is located 16 bytes inside of 48-byte region [0x7b4a0751b810,0x7b4a0751b840)
+  freed by thread T8 (Thread (pooled)) here:
+      #0 0x7f0a0d32b0cf  (/lib64/libasan.so.8+0x12b0cf) (BuildId: 17e4b34cfae44f4fa54b7ece3758d5cff30e912f)
+      #1 0x7f0a0b7c77ff in QIconLoader::findIconHelper(QString const&, QString const&, QList<QString>&, QIconLoader::D
+  ashRule) const (/lib64/libQt6Gui.so.6+0x1c77ff) (BuildId: 679bafb4473d2f5c089d202bb5dcf3fb64e70d1e)
+
+  previously allocated by thread T0 here:
+      #0 0x7f0a0d32c01f in malloc (/lib64/libasan.so.8+0x12c01f) (BuildId: 17e4b34cfae44f4fa54b7ece3758d5cff30e912f)
+      #1 0x7f0a0b14068e in QArrayData::allocate2(QArrayData**, long long, QArrayData::AllocationOption) (/lib64/libQt6Core.so.6+0x34068e) (BuildId: 9eeef2ed130cdeaeb923fd9277c943d6f98e5301)
+      #2 0xdb350085807f6aff  (<unknown module>)
+
+  Thread T8 (Thread (pooled)) created by T0 here:
+      #0 0x7f0a0d322e2e in pthread_create (/lib64/libasan.so.8+0x122e2e) (BuildId: 17e4b34cfae44f4fa54b7ece3758d5cff30e912f)
+      #1 0x7f0a0b1c4cea in QThread::start(QThread::Priority) (/lib64/libQt6Core.so.6+0x3c4cea) (BuildId: 9eeef2ed130cdeaeb923fd9277c943d6f98e5301)
+
+  SUMMARY: AddressSanitizer: heap-use-after-free (/lib64/libQt6Gui.so.6+0x1c73e7) (BuildId: 679bafb4473d2f5c089d202bb5dcf3fb64e70d1e) in QIconLoader::findIconHelper(QString const&, QString const&, QList<QString>&, QIconLoader::DashRul
+
+Revision based on test report
+
+- removed unreferences variable defintion.
+- added correct license header.
+- removed coding style incompatabilities.
+---
+ src/citra_qt/game_list_p.h        | 36 +++++++++++++++++++++++--------
+ src/citra_qt/game_list_worker.cpp | 13 +++++++----
+ src/citra_qt/game_list_worker.h   |  5 +++++
+ 3 files changed, 41 insertions(+), 13 deletions(-)
+
+diff --git a/src/citra_qt/game_list_p.h b/src/citra_qt/game_list_p.h
+index 7a2759d8b0..841a6bf0b2 100644
+--- a/src/citra_qt/game_list_p.h
++++ b/src/citra_qt/game_list_p.h
+@@ -398,29 +398,46 @@ class GameListDir : public GameListItem {
+ public:
+     static constexpr int GameDirRole = Qt::UserRole + 2;
+ 
+-    explicit GameListDir(UISettings::GameDir& directory,
++    struct Icons {
++        QPixmap sd_card;
++        QPixmap chip;
++        QPixmap folder;
++        QPixmap bad_folder;
++
++        /*
++         * Only allowed to be loaded in main (gui-) thread.
++         * Not be be executed in any async worker thread as
++         * QIcon::fromTheme is not thread safe.
++         */
++        void load() {
++            const auto icon_size = IconSizes.at(UISettings::values.game_list_icon_size.GetValue());
++            sd_card = QIcon::fromTheme(QStringLiteral("sd_card")).pixmap(icon_size),
++            chip = QIcon::fromTheme(QStringLiteral("chip")).pixmap(icon_size);
++            folder = QIcon::fromTheme(QStringLiteral("folder")).pixmap(icon_size);
++            bad_folder = QIcon::fromTheme(QStringLiteral("bad_folder")).pixmap(icon_size);
++        };
++    };
++
++    explicit GameListDir(UISettings::GameDir& directory, const Icons& icons_,
+                          GameListItemType dir_type = GameListItemType::CustomDir)
+-        : dir_type{dir_type} {
++        : dir_type{dir_type}, icons{icons_} {
+         setData(type(), TypeRole);
+ 
+         UISettings::GameDir* game_dir = &directory;
+         setData(QVariant(UISettings::values.game_dirs.indexOf(directory)), GameDirRole);
+ 
+-        const int icon_size = IconSizes.at(UISettings::values.game_list_icon_size.GetValue());
+         switch (dir_type) {
+         case GameListItemType::InstalledDir:
+-            setData(QIcon::fromTheme(QStringLiteral("sd_card")).pixmap(icon_size),
+-                    Qt::DecorationRole);
++            setData(icons.sd_card, Qt::DecorationRole);
+             setData(QObject::tr("Installed Titles"), Qt::DisplayRole);
+             break;
+         case GameListItemType::SystemDir:
+-            setData(QIcon::fromTheme(QStringLiteral("chip")).pixmap(icon_size), Qt::DecorationRole);
++            setData(icons.chip, Qt::DecorationRole);
+             setData(QObject::tr("System Titles"), Qt::DisplayRole);
+             break;
+         case GameListItemType::CustomDir: {
+-            QString icon_name = QFileInfo::exists(game_dir->path) ? QStringLiteral("folder")
+-                                                                  : QStringLiteral("bad_folder");
+-            setData(QIcon::fromTheme(icon_name).pixmap(icon_size), Qt::DecorationRole);
++            const auto& icon = QFileInfo::exists(game_dir->path) ? icons.folder : icons.bad_folder;
++            setData(icon, Qt::DecorationRole);
+             setData(game_dir->path, Qt::DisplayRole);
+             break;
+         }
+@@ -442,6 +459,7 @@ class GameListDir : public GameListItem {
+ 
+ private:
+     GameListItemType dir_type;
++    const Icons& icons;
+ };
+ 
+ class GameListAddDir : public GameListItem {
+diff --git a/src/citra_qt/game_list_worker.cpp b/src/citra_qt/game_list_worker.cpp
+index aa9f6126a8..1f4c9a6f9a 100644
+--- a/src/citra_qt/game_list_worker.cpp
++++ b/src/citra_qt/game_list_worker.cpp
+@@ -34,7 +34,9 @@ GameListWorker::GameListWorker(QVector<UISettings::GameDir>& game_dirs,
+                                const CompatibilityList& compatibility_list,
+                                const PlayTime::PlayTimeManager& play_time_manager_)
+     : game_dirs(game_dirs), compatibility_list(compatibility_list),
+-      play_time_manager{play_time_manager_} {}
++      play_time_manager{play_time_manager_} {
++    icons.load();
++}
+ 
+ GameListWorker::~GameListWorker() = default;
+ 
+@@ -137,7 +139,9 @@ void GameListWorker::run() {
+                     "00040002");
+             watch_list.append(games_path);
+             watch_list.append(demos_path);
+-            auto* const game_list_dir = new GameListDir(game_dir, GameListItemType::InstalledDir);
++
++            auto* const game_list_dir =
++                new GameListDir(game_dir, icons, GameListItemType::InstalledDir);
+             emit DirEntryReady(game_list_dir);
+             AddFstEntriesToGameList(games_path.toStdString(), 2, game_list_dir,
+                                     Service::FS::MediaType::SDMC);
+@@ -148,13 +152,14 @@ void GameListWorker::run() {
+                 QString::fromStdString(FileUtil::GetUserPath(FileUtil::UserPath::NANDDir)) +
+                 QStringLiteral("00000000000000000000000000000000/title/00040010");
+             watch_list.append(path);
+-            auto* const game_list_dir = new GameListDir(game_dir, GameListItemType::SystemDir);
++            auto* const game_list_dir =
++                new GameListDir(game_dir, icons, GameListItemType::SystemDir);
+             emit DirEntryReady(game_list_dir);
+             AddFstEntriesToGameList(path.toStdString(), 2, game_list_dir,
+                                     Service::FS::MediaType::NAND);
+         } else {
+             watch_list.append(game_dir.path);
+-            auto* const game_list_dir = new GameListDir(game_dir);
++            auto* const game_list_dir = new GameListDir(game_dir, icons);
+             emit DirEntryReady(game_list_dir);
+             AddFstEntriesToGameList(game_dir.path.toStdString(), game_dir.deep_scan ? 256 : 0,
+                                     game_list_dir, Service::FS::MediaType::GameCard);
+diff --git a/src/citra_qt/game_list_worker.h b/src/citra_qt/game_list_worker.h
+index e762a73b84..2f3b22501f 100644
+--- a/src/citra_qt/game_list_worker.h
++++ b/src/citra_qt/game_list_worker.h
+@@ -1,3 +1,7 @@
++// Copyright 2026 Citra Emulator Project / Azahar Emulator Project
++// Licensed under GPLv3 or any later version
++// Refer to the LICENSE.txt file included.
++
+ // Copyright 2018-2025 Citra Emulator Project / Azahar Emulator Project
+ // Licensed under GPLv2 or any later version
+ // Refer to the misc/licenses/gplv2.txt file included.
+@@ -67,6 +71,7 @@ class GameListWorker : public QObject, public QRunnable {
+     QVector<UISettings::GameDir>& game_dirs;
+     const CompatibilityList& compatibility_list;
+     const PlayTime::PlayTimeManager& play_time_manager;
++    GameListDir::Icons icons;
+ 
+     QStringList watch_list;
+     std::atomic_bool stop_processing;

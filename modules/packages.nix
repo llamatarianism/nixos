@@ -100,6 +100,10 @@
     pastel
     factor-lang
     libsecret
+    azahar
+    gopher64
+    rmg-wayland
+    snes9x-gtk
   ];
 
   programs.tack.enable = true;

@@ -41,6 +41,9 @@
           "Steam" = " Steam";
           "Steam (.*)"  = " $1";
           "dev.noctalia.luciole (.*)" = " $1"; 
+          "com.github.Rosalie241.RMG (.*)" = " $1"; 
+          "org.azahar_emu.Azahar (.*)" = "󱎓 $1";
+          "snes9x-gtk (.*)" = " $1"; 
         };
       };
       clock = {

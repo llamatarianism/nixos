@@ -26,8 +26,10 @@ if [[ -z "$BW_SESSION" ]]; then
         --label='Bitwarden session key' bitwarden sessionkey
 fi
 
+export BW_SESSION
+
 if [[ ! -s "$cache_file" ]]; then
-    names="$(bw list items --session "$BW_SESSION" | jq -r '.[] | select(.type ==1) | .name')"
+    names="$(bw list items | jq -r '.[] | select(.type ==1) | .name')"
     [[ -z "$names" ]] && exit 1
     (
         umask 077
@@ -38,7 +40,7 @@ else
 fi
 
 choice="$(printf '%s\n' "$names" | fuzzel --dmenu -w 70 --prompt ' > ' )" || exit 0
-password="$(bw get password "$choice" --session "$BW_SESSION")"
+password="$(bw get password "$choice")"
 
 if [[ -n "$password" ]]; then
     printf -- '%s' "$password" | wl-copy --paste-once

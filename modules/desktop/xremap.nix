@@ -15,8 +15,8 @@
 
   services.xremap.config.modmap = [
     {
-      name = "sack";
-      application.only = [ "steam_app_250900" ];
+      name = "games";
+      application.only = [ "steam_app_250900" "Azahar" "com.github.Rosalie241.RMG" "Snes9x" ];
       remap = {
         "SLASH" = "KEY_UP";
         "COMPOSE"  = "KEY_DOWN";
