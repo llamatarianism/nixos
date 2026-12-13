@@ -154,7 +154,7 @@
       "Mod+Shift+W"   = "spawn wallpaper_random";
       "Mod+WheelUp"   = "workspace-previous";
       "Mod+WheelDown" = "workspace-next";
-      "Mod+P"         = "spawn bitwarden_server";
+      "Mod+P"         = "spawn bitwarden";
       "Mod+S"         = "spawn screenshot";
       "Mod+Shift+S"   = "spawn screenshot 1";
       "Mod+Left"      = "spawn volume 1";

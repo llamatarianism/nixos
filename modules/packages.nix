@@ -99,6 +99,7 @@
     dwt1-shell-color-scripts
     pastel
     factor-lang
+    libsecret
   ];
 
   programs.tack.enable = true;

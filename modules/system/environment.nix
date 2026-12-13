@@ -16,5 +16,6 @@
     la = "eza -la";
     search = "nix-search";
     cal = "khal calendar";
+    factor = "factor -run=listener";
   };
 }
