@@ -104,6 +104,7 @@
     gopher64
     rmg-wayland
     snes9x-gtk
+    hyfetch
   ];
 
   programs.tack.enable = true;
