@@ -85,9 +85,14 @@
     terminal-rain-lightning
     cava
     btop
-    ghc
     cabal-install
     tidal-cycles-full
+    (ghc.withPackages (hs: with hs; [
+      network
+      HTTP
+      http-client
+      http-client-tls
+    ]))
     pipewire.jack
     khal
     rmpc
@@ -105,6 +110,9 @@
     rmg-wayland
     snes9x-gtk
     hyfetch
+    racket
+    flatpak
+    babashka
   ];
 
   programs.tack.enable = true;

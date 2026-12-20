@@ -6,6 +6,16 @@
     settings = {
       vim = {
         extraPlugins = with pkgs.vimPlugins; {
+          vim-racket = {
+            package = vim-racket;
+          };
+          conjure = {
+            package = conjure;
+            setup = ''
+              vim.g["conjure#log#hud#width"] = 0.2
+              vim.g["conjure#log#hud#height"] = 0.1
+            '';
+          };
           fterm = {
             package = FTerm-nvim;
             setup = "require('FTerm').setup({ border = 'rounded', })";
@@ -107,6 +117,17 @@
           };
         };
 
+        telescope = {
+          enable = true;
+          extensions = [
+            {
+              name = "fzf";
+              packages = [ pkgs.vimPlugins.telescope-fzf-native-nvim ];
+              setup = { fzf = { fuzzy = true; }; };
+            }
+          ];
+        };
+
         ui.nvim-highlight-colors.enable = true;
         autopairs.nvim-autopairs.enable = true;
 
@@ -141,6 +162,7 @@
           highlight.enable = true;
           grammars = with pkgs.vimPlugins.nvim-treesitter.builtGrammars; [
             ron
+            racket
           ];
         };
 
@@ -154,6 +176,21 @@
             enable = true;
             treesitter.enable = true;
             lsp.enable = true;
+          };
+
+          clojure = {
+            enable = true;
+            treesitter.enable = true;
+            lsp.enable = true;
+          };
+        };
+
+        lsp = {
+          enable = true;
+          servers.racket_langserver = {
+            enable = true;
+            cmd = [ "${lib.getExe pkgs.racket}" "--lib" "racket-langserver" ];
+            filetypes = [ "racket" ];
           };
         };
 
