@@ -31,7 +31,7 @@
         max-length = 40;
         rewrite = {
           "firefox (.*) — Mozilla Firefox" = "󰈹 $1";
-          "firefox - Mozilla Firefox" = "󰈹";
+          "firefox Mozilla Firefox" = "󰈹";
           "discord (.*) - Discord" = " $1";
           "gimp (.*) – GIMP" = " $1";
           "footclient rmpc.*" = "󰎆 rmpc";
@@ -43,6 +43,7 @@
           "dev.noctalia.luciole (.*)" = " $1"; 
           "com.github.Rosalie241.RMG (.*)" = " $1"; 
           "org.azahar_emu.Azahar (.*)" = "󱎓 $1";
+          "net.kuribo64.melonDS (.*)" = "󱎓 $1";
           "snes9x-gtk (.*)" = " $1"; 
         };
       };

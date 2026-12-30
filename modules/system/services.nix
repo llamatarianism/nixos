@@ -33,4 +33,5 @@ in
     alsa.enable = true;
     pulse.enable = true;
   };
+
 }

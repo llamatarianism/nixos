@@ -113,6 +113,7 @@
     racket
     flatpak
     babashka
+    melonds
   ];
 
   programs.tack.enable = true;

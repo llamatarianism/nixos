@@ -9,9 +9,6 @@
         src = inputs.nsxiv;
         patches = (old.patches or []) ++ [ ./nsxiv.patch ];
       });
-      azahar = prev.azahar.overrideAttrs (old: {
-        patches = (old.patches or []) ++ [ ./2958.patch ];
-      });
     })
   ];
 }

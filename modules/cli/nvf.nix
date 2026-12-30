@@ -108,6 +108,10 @@
           }
         ];
 
+        visuals = {
+          rainbow-delimiters.enable = true;
+        };
+
         filetree.nvimTree = {
           enable = true;
           openOnSetup = false;
@@ -160,6 +164,7 @@
         treesitter = {
           enable = true;
           highlight.enable = true;
+          indent.enable = false;
           grammars = with pkgs.vimPlugins.nvim-treesitter.builtGrammars; [
             ron
             racket
@@ -210,11 +215,6 @@
             action = "<CMD>lua require('FTerm').toggle()<CR>";
           }
         ];
-
-        theme = {
-          enable = true;
-          style = "dark";
-        };
       };
     };
   };
